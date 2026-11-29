@@ -40,6 +40,9 @@ def clean_ocr_text(raw_text: str) -> str:
             continue
         if idx < 3 and cjk_count == 0 and len(line) <= 18 and not re.search(r'[¥￥]\s*\d+|\d+\s*(?:元|卢布)', line):
             continue
+        # Drop Xiaohongshu bottom comment-input bar noise in last 3 lines
+        if idx >= len(lines) - 3 and '说点什么' in line:
+            continue
         # Fix common Tesseract misread of RMB symbol "¥120" -> "Y#120"
         line = re.sub(r'(?<![A-Za-z])Y#\s*(\d+)', r'¥\1', line)
         cleaned.append(line)

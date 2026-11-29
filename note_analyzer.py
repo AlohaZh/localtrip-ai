@@ -134,15 +134,20 @@ def _arrival_advisory(note_text: str, user_arrival: str, timing_items: list) -> 
 def _build_price_notes(note_text: str, price_items: list) -> list:
     matches = PRICE_RE.findall(note_text)
     unique_prices = list(dict.fromkeys(m.strip() for m in matches if m.strip()))
-    if len(unique_prices) < 2:
+    if not unique_prices:
         return []
+    numeric_prices = [p for p in unique_prices if NUM_RE.search(p)]
+    promo_terms = [p for p in unique_prices if any(k in p for k in ('买一赠一', '买一送一', '半价'))]
     notes = []
     if any('小份' in p for p in unique_prices) and any('大份' in p for p in unique_prices):
         notes.append('笔记同时出现大小份价格（如 ' + ' / '.join(unique_prices[:4]) + '），属份量口径不同，不构成价格冲突；均为历史参考价。')
-    elif any('免费' in p for p in unique_prices) and any('收费' in p or '元' in p or '卢布' in p for p in unique_prices):
+    elif any('免费' in p for p in unique_prices) and (numeric_prices or any('收费' in p for p in unique_prices)):
         notes.append('笔记同时包含免费项目与收费项目（' + ' / '.join(unique_prices[:4]) + '），消费前请核清收费边界。')
-    else:
-        notes.append('笔记出现多组价格线索（' + '、'.join(unique_prices[:5]) + '），请先核对是否对应同一商品、份量与时间，再作比较。')
+    elif len(numeric_prices) >= 2:
+        notes.append('笔记出现多组价格线索（' + '、'.join(numeric_prices[:5]) + '），请先核对是否对应同一商品、份量与时间，再作比较。')
+    elif promo_terms:
+        shown = '、'.join((numeric_prices[:1] + promo_terms[:2]))
+        notes.append(f'笔记提及淡季/优惠活动（{shown}），活动适用时段与规则易变动，出发前请核实当前是否仍有效。')
     return notes
 
 
