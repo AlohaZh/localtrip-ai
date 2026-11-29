@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+runtime/
+.env
+portfolio_deliverables/
+portfolio_evidence_pack/
+LocalTrip-AI-*.zip
