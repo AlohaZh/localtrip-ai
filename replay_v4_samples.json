@@ -1,0 +1,4554 @@
+{
+  "source_run_date": "2026-11-27",
+  "model_label": "deepseek-flash (temperature=0)",
+  "note": "以下为 2026-11-27 真实 DeepSeek API v4 回归实测的离线只读回放，打开网页体验不产生实时 API 费用。",
+  "cases": [
+    {
+      "id": "R09",
+      "title": "喀什古地茶馆：茶价 + 现场乐师时段综合（1次 vs 4次请求差异最直观）",
+      "query": "喀什古地茶馆个人体验与茶价？",
+      "quick": {
+        "mode": "api",
+        "query": "喀什古地茶馆个人体验与茶价？",
+        "action": "search",
+        "answer": "缺少充分证据确认当前营业或local身份。以下为资料片段，不保证到达时营业与体验。",
+        "decision": {
+          "title": "先看建议",
+          "lead": "民间乐师古地茶馆的历史价格记录为：藏红花冰糖茶68元一壶；以上为历史记录，当前价格仍需出发前确认。 资料中另有一组具体商品待确认的店内/外对比记录，未计入本店确定售价。",
+          "reasons": [
+            {
+              "text": "历史价格记录：藏红花冰糖茶68元一壶。",
+              "source_ids": [
+                "464062c6-ebea-50cb-b49c-910d6493115a"
+              ],
+              "kind": "历史价格直接回答"
+            }
+          ],
+          "next_steps": [
+            "出发前确认当前营业、地址及价格。"
+          ],
+          "caveats": [
+            "历史资料只能作参考，当前营业、地址和价格仍需确认。"
+          ],
+          "suggested_time": null,
+          "origin": "程序依据引用资料整理的条件性建议，不是新增LLM调用",
+          "coverage": {
+            "到访时段": "证据不足或本次未询问",
+            "具体偏好": "证据不足或本次未询问",
+            "预算参考": "已展示历史单项价格，非当前价格保证",
+            "当前营业": "证据不足或本次未询问",
+            "冲突信息": "证据不足或本次未询问",
+            "地方认可": "证据不足或本次未询问"
+          },
+          "unknown_groups": [
+            {
+              "text": "具体对应商品待确认",
+              "key": "具体对应商品待确认",
+              "entity": "民间乐师古地茶馆",
+              "references": [
+                {
+                  "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                  "quote": "具体对应商品待确认",
+                  "locator": "02_Travel_Source_Data.md:40"
+                }
+              ]
+            }
+          ],
+          "candidate_names": [
+            "民间乐师古地茶馆"
+          ]
+        },
+        "cards": [
+          {
+            "entity_id": "K005",
+            "city": "喀什",
+            "name": "民间乐师古地茶馆",
+            "reason": "检索到与问题相关的资料整理片段；非实时推荐榜单",
+            "fields": [
+              {
+                "field": "experience",
+                "value": "个人体验17:30–19:30，阳台现场乐师表演及互动",
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655924+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:39",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": "表演时段",
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动"
+                }
+              },
+              {
+                "field": "price",
+                "value": "藏红花冰糖茶68元一壶",
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "藏红花冰糖茶68元一壶",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655924+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:39",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": "藏红花冰糖茶",
+                  "portion": null,
+                  "unit": "一壶",
+                  "amount": "68元",
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "藏红花冰糖茶68元一壶"
+                }
+              },
+              {
+                "field": "other",
+                "value": "后续购买茶叶和冰糖",
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "后续购买茶叶和冰糖",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655924+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:39",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "后续购买茶叶和冰糖"
+                }
+              },
+              {
+                "field": "other",
+                "value": "为体验茶馆文化与现场音乐前往",
+                "source_id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+                "quote": "为体验茶馆文化与现场音乐前往",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655902+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "discovery_reference",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:38",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "为体验茶馆文化与现场音乐前往"
+                }
+              },
+              {
+                "field": "visit_time",
+                "value": "体验时段不等于固定表演时间",
+                "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                "quote": "体验时段不等于固定表演时间",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655980+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "unresolved_comparison",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:40",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": "表演时段",
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "体验时段不等于固定表演时间"
+                }
+              }
+            ],
+            "unknown": {
+              "current_opening_hours": null,
+              "current_address": null,
+              "current_price": null
+            },
+            "limits": "个人经历不能证明普遍口味、当地居民认可或当前营业情况"
+          }
+        ],
+        "claims": [
+          {
+            "field": "experience",
+            "value": "个人体验17:30–19:30，阳台现场乐师表演及互动",
+            "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655924+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": "表演时段",
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动"
+            }
+          },
+          {
+            "field": "price",
+            "value": "藏红花冰糖茶68元一壶",
+            "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "quote": "藏红花冰糖茶68元一壶",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655924+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": "藏红花冰糖茶",
+              "portion": null,
+              "unit": "一壶",
+              "amount": "68元",
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "藏红花冰糖茶68元一壶"
+            }
+          },
+          {
+            "field": "other",
+            "value": "后续购买茶叶和冰糖",
+            "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "quote": "后续购买茶叶和冰糖",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655924+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "后续购买茶叶和冰糖"
+            }
+          },
+          {
+            "field": "other",
+            "value": "为体验茶馆文化与现场音乐前往",
+            "source_id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "quote": "为体验茶馆文化与现场音乐前往",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655902+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "discovery_reference",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:38",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "为体验茶馆文化与现场音乐前往"
+            }
+          },
+          {
+            "field": "visit_time",
+            "value": "体验时段不等于固定表演时间",
+            "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "quote": "体验时段不等于固定表演时间",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655980+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "unresolved_comparison",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": "表演时段",
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "体验时段不等于固定表演时间"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "city": "喀什",
+            "entity": "民间乐师古地茶馆",
+            "raw": "- 个人体验17:30–19:30，阳台现场乐师表演及互动；藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655924+00:00",
+            "status": "trusted",
+            "source_type": "personal_observation",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K005-obs",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          },
+          {
+            "id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "city": "喀什",
+            "entity": "民间乐师古地茶馆",
+            "raw": "- 来源：破产兄弟石头&大yao；为体验茶馆文化与现场音乐前往。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655902+00:00",
+            "status": "trusted",
+            "source_type": "discovery_reference",
+            "platform": null,
+            "title": null,
+            "author": "破产兄弟石头&大yao",
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:38",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K005-discovery",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          },
+          {
+            "id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "city": "喀什",
+            "entity": "民间乐师古地茶馆",
+            "raw": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655980+00:00",
+            "status": "trusted",
+            "source_type": "unresolved_comparison",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K005-unclear",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "other",
+            "value": "具体对应商品待确认",
+            "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "quote": "具体对应商品待确认",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655980+00:00",
+            "status": "历史 / 观察日期未知 / 未知说明",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "unresolved_comparison",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "target_field": "item_identity",
+            "origin": "model_quoted_limitation"
+          }
+        ],
+        "context_notes": [
+          {
+            "field": "price",
+            "value": "店内40元/公斤、外面15元/公斤的对比记录",
+            "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "quote": "店内40元/公斤、外面15元/公斤的对比记录",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655980+00:00",
+            "status": "历史 / 观察日期未知 / 仅供上下文，不填入本店事实字段",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "unresolved_comparison",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion"
+          }
+        ],
+        "inferences": [
+          {
+            "text": "17:30–19:30只是个人历史到访体验时段，不能据此确认茶馆固定营业或乐师表演安排。",
+            "source_ids": [
+              "464062c6-ebea-50cb-b49c-910d6493115a",
+              "5c31d9c8-b2e3-545c-827c-e6918be93727"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "visit_time",
+            "references": [
+              {
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "- 个人体验17:30–19:30，阳台现场乐师表演及互动；藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。",
+                "locator": "02_Travel_Source_Data.md:39",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+                "locator": "02_Travel_Source_Data.md:40",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          },
+          {
+            "text": "藏红花冰糖茶68元一壶为历史价格，当前价格未知；40元/公斤与15元/公斤对比的具体商品待确认，不能当作本店茶价。",
+            "source_ids": [
+              "464062c6-ebea-50cb-b49c-910d6493115a",
+              "5c31d9c8-b2e3-545c-827c-e6918be93727"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "budget",
+            "references": [
+              {
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "- 个人体验17:30–19:30，阳台现场乐师表演及互动；藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。",
+                "locator": "02_Travel_Source_Data.md:39",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+                "locator": "02_Travel_Source_Data.md:40",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          },
+          {
+            "text": "到访前需核实当前营业时间、现场表演是否固定及茶价是否变动。",
+            "source_ids": [
+              "464062c6-ebea-50cb-b49c-910d6493115a",
+              "5c31d9c8-b2e3-545c-827c-e6918be93727"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "verification",
+            "references": [
+              {
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "- 个人体验17:30–19:30，阳台现场乐师表演及互动；藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。",
+                "locator": "02_Travel_Source_Data.md:39",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+                "locator": "02_Travel_Source_Data.md:40",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          }
+        ],
+        "rule_advice": [],
+        "evidence_comparisons": [
+          {
+            "entity": "民间乐师古地茶馆",
+            "field": "price",
+            "category": "商品未明，不可直接比较",
+            "reason": "资料明确标注对应商品待确认，且位置/渠道不同；不能据此认定同商品差价或本店茶价。",
+            "left": {
+              "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "field": "price",
+              "value": "店内40元/公斤",
+              "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+              "origin": "unresolved_comparison_excerpt",
+              "comparison_context": {
+                "item": null,
+                "portion": null,
+                "unit": "公斤",
+                "amount": "40元",
+                "observation_date": null,
+                "time_topic": "表演时段",
+                "conditions": "店内",
+                "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。"
+              }
+            },
+            "right": {
+              "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "field": "price",
+              "value": "外面15元/公斤",
+              "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+              "origin": "unresolved_comparison_excerpt",
+              "comparison_context": {
+                "item": null,
+                "portion": null,
+                "unit": "公斤",
+                "amount": "15元",
+                "observation_date": null,
+                "time_topic": "表演时段",
+                "conditions": "外面",
+                "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。"
+              }
+            },
+            "source_relationship": {
+              "left_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "right_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "relationship": "同一整理片段拆分",
+              "independence": "未确认独立",
+              "retelling_clue": null,
+              "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+            },
+            "verdict": "未判定事实矛盾或来源真假；不自动选择胜出来源"
+          }
+        ],
+        "source_relationships": [
+          {
+            "left_source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "right_source_id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          },
+          {
+            "left_source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "right_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          },
+          {
+            "left_source_id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "right_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1584,
+          "completion_tokens": 716,
+          "total_tokens": 2300,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 944
+        },
+        "elapsed_ms": 3594.426,
+        "review_depth": "quick",
+        "error": null,
+        "execution": "offline_replay",
+        "semantic_pipeline": {
+          "status": "not_run",
+          "failure_reason": null,
+          "stage_count": 0
+        }
+      },
+      "deep": {
+        "mode": "api",
+        "query": "喀什古地茶馆个人体验与茶价？",
+        "action": "search",
+        "answer": "缺少充分证据确认当前营业或local身份。以下为资料片段，不保证到达时营业与体验。",
+        "decision": {
+          "title": "先看建议",
+          "lead": "若你重视茶馆文化与现场音乐，可把17:30–19:30作为历史个人体验时段参考，并预留阳台听乐师表演与互动的安排；茶饮方面，历史记录提到藏红花冰糖茶68元一壶，可作点单预算参考。但这些都是未核验的历史片段，观察日期未知，不能当作当前固定表演时间或现行价格。出发前先确认当天是否有表演、茶价是否仍相近，再决定到访时段和点单。",
+          "reasons": [
+            {
+              "text": "历史价格记录：藏红花冰糖茶68元一壶。",
+              "source_ids": [
+                "464062c6-ebea-50cb-b49c-910d6493115a"
+              ],
+              "kind": "历史价格直接回答"
+            }
+          ],
+          "next_steps": [
+            "出发前向茶馆或近期到访者核实当天乐师表演安排与时段。",
+            "点单前确认藏红花冰糖茶等茶饮的当前价格与分量。",
+            "若关注购买茶叶和冰糖，先确认具体商品与对应价格，避免把未确认的对比价当作本店售价。"
+          ],
+          "caveats": [
+            "关键未知：所有记录均为历史且观察日期未知，未独立核验；17:30–19:30只是个人体验时段，不等于固定表演时间；68元一壶是历史记录，当前价格未知；另有商品价格对比因具体对应商品待确认，不能当作本店茶价。"
+          ],
+          "suggested_time": null,
+          "origin": "证据复核后LLM综合建议，经同服务一致性复核；非独立事实核验",
+          "coverage": {
+            "到访时段": "证据不足或本次未询问",
+            "具体偏好": "证据不足或本次未询问",
+            "预算参考": "已展示历史单项价格，非当前价格保证",
+            "当前营业": "证据不足或本次未询问",
+            "冲突信息": "证据不足或本次未询问",
+            "地方认可": "证据不足或本次未询问"
+          },
+          "unknown_groups": [
+            {
+              "text": "具体对应商品待确认",
+              "key": "具体对应商品待确认",
+              "entity": "民间乐师古地茶馆",
+              "references": [
+                {
+                  "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                  "quote": "具体对应商品待确认",
+                  "locator": "02_Travel_Source_Data.md:40"
+                }
+              ]
+            }
+          ],
+          "candidate_names": [
+            "民间乐师古地茶馆"
+          ],
+          "synthesis_source_ids": [
+            "464062c6-ebea-50cb-b49c-910d6493115a",
+            "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "5c31d9c8-b2e3-545c-827c-e6918be93727"
+          ]
+        },
+        "cards": [
+          {
+            "entity_id": "K005",
+            "city": "喀什",
+            "name": "民间乐师古地茶馆",
+            "reason": "检索到与问题相关的资料整理片段；非实时推荐榜单",
+            "fields": [
+              {
+                "field": "experience",
+                "value": "个人体验17:30–19:30，阳台现场乐师表演及互动",
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.289266+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:39",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": "表演时段",
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动"
+                }
+              },
+              {
+                "field": "price",
+                "value": "藏红花冰糖茶68元一壶",
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "藏红花冰糖茶68元一壶",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.289266+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:39",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": "藏红花冰糖茶",
+                  "portion": null,
+                  "unit": "一壶",
+                  "amount": "68元",
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "藏红花冰糖茶68元一壶"
+                }
+              },
+              {
+                "field": "other",
+                "value": "后续购买茶叶和冰糖",
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "后续购买茶叶和冰糖",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.289266+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:39",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "后续购买茶叶和冰糖"
+                }
+              },
+              {
+                "field": "experience",
+                "value": "为体验茶馆文化与现场音乐前往",
+                "source_id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+                "quote": "为体验茶馆文化与现场音乐前往",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.289243+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "discovery_reference",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:38",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "为体验茶馆文化与现场音乐前往"
+                }
+              },
+              {
+                "field": "visit_time",
+                "value": "体验时段不等于固定表演时间",
+                "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                "quote": "体验时段不等于固定表演时间",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.289304+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "unresolved_comparison",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:40",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": "表演时段",
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "体验时段不等于固定表演时间"
+                }
+              }
+            ],
+            "unknown": {
+              "current_opening_hours": null,
+              "current_address": null,
+              "current_price": null
+            },
+            "limits": "个人经历不能证明普遍口味、当地居民认可或当前营业情况"
+          }
+        ],
+        "claims": [
+          {
+            "field": "experience",
+            "value": "个人体验17:30–19:30，阳台现场乐师表演及互动",
+            "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289266+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": "表演时段",
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动"
+            }
+          },
+          {
+            "field": "price",
+            "value": "藏红花冰糖茶68元一壶",
+            "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "quote": "藏红花冰糖茶68元一壶",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289266+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": "藏红花冰糖茶",
+              "portion": null,
+              "unit": "一壶",
+              "amount": "68元",
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "藏红花冰糖茶68元一壶"
+            }
+          },
+          {
+            "field": "other",
+            "value": "后续购买茶叶和冰糖",
+            "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "quote": "后续购买茶叶和冰糖",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289266+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "后续购买茶叶和冰糖"
+            }
+          },
+          {
+            "field": "experience",
+            "value": "为体验茶馆文化与现场音乐前往",
+            "source_id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "quote": "为体验茶馆文化与现场音乐前往",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289243+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "discovery_reference",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:38",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "为体验茶馆文化与现场音乐前往"
+            }
+          },
+          {
+            "field": "visit_time",
+            "value": "体验时段不等于固定表演时间",
+            "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "quote": "体验时段不等于固定表演时间",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289304+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "unresolved_comparison",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": "表演时段",
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "体验时段不等于固定表演时间"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "city": "喀什",
+            "entity": "民间乐师古地茶馆",
+            "raw": "- 个人体验17:30–19:30，阳台现场乐师表演及互动；藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289266+00:00",
+            "status": "trusted",
+            "source_type": "personal_observation",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K005-obs",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          },
+          {
+            "id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "city": "喀什",
+            "entity": "民间乐师古地茶馆",
+            "raw": "- 来源：破产兄弟石头&大yao；为体验茶馆文化与现场音乐前往。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289243+00:00",
+            "status": "trusted",
+            "source_type": "discovery_reference",
+            "platform": null,
+            "title": null,
+            "author": "破产兄弟石头&大yao",
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:38",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K005-discovery",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          },
+          {
+            "id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "city": "喀什",
+            "entity": "民间乐师古地茶馆",
+            "raw": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289304+00:00",
+            "status": "trusted",
+            "source_type": "unresolved_comparison",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K005-unclear",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "other",
+            "value": "具体对应商品待确认",
+            "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "quote": "具体对应商品待确认",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289304+00:00",
+            "status": "历史 / 观察日期未知 / 未知说明",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "unresolved_comparison",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "target_field": "item_identity",
+            "origin": "model_quoted_limitation"
+          }
+        ],
+        "context_notes": [
+          {
+            "field": "price",
+            "value": "店内40元/公斤、外面15元/公斤的对比记录",
+            "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "quote": "店内40元/公斤、外面15元/公斤的对比记录",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289304+00:00",
+            "status": "历史 / 观察日期未知 / 仅供上下文，不填入本店事实字段",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "unresolved_comparison",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion"
+          }
+        ],
+        "inferences": [
+          {
+            "text": "17:30–19:30只是个人历史到访体验时段，不能据此确认每天固定有乐师表演；茶价68元/壶为历史记录，当前价格未知。",
+            "source_ids": [
+              "464062c6-ebea-50cb-b49c-910d6493115a",
+              "5c31d9c8-b2e3-545c-827c-e6918be93727"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "conflict",
+            "references": [
+              {
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "- 个人体验17:30–19:30，阳台现场乐师表演及互动；藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。",
+                "locator": "02_Travel_Source_Data.md:39",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+                "locator": "02_Travel_Source_Data.md:40",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          },
+          {
+            "text": "40元/公斤与15元/公斤的对比未说明对应商品，不能当作本店茶或茶叶的确定菜单价。",
+            "source_ids": [
+              "5c31d9c8-b2e3-545c-827c-e6918be93727"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "verification",
+            "references": [
+              {
+                "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+                "locator": "02_Travel_Source_Data.md:40",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          },
+          {
+            "text": "若想兼顾茶馆文化与现场音乐，可优先参考17:30–19:30的个人体验时段，但出发前需核实当天表演安排与茶价。",
+            "source_ids": [
+              "464062c6-ebea-50cb-b49c-910d6493115a",
+              "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "visit_time",
+            "references": [
+              {
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "- 个人体验17:30–19:30，阳台现场乐师表演及互动；藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。",
+                "locator": "02_Travel_Source_Data.md:39",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+                "quote": "- 来源：破产兄弟石头&大yao；为体验茶馆文化与现场音乐前往。",
+                "locator": "02_Travel_Source_Data.md:38",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          }
+        ],
+        "rule_advice": [],
+        "evidence_comparisons": [
+          {
+            "entity": "民间乐师古地茶馆",
+            "field": "price",
+            "category": "商品未明，不可直接比较",
+            "reason": "资料明确标注对应商品待确认，且位置/渠道不同；不能据此认定同商品差价或本店茶价。",
+            "left": {
+              "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "field": "price",
+              "value": "店内40元/公斤",
+              "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+              "origin": "unresolved_comparison_excerpt",
+              "comparison_context": {
+                "item": null,
+                "portion": null,
+                "unit": "公斤",
+                "amount": "40元",
+                "observation_date": null,
+                "time_topic": "表演时段",
+                "conditions": "店内",
+                "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。"
+              }
+            },
+            "right": {
+              "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "field": "price",
+              "value": "外面15元/公斤",
+              "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+              "origin": "unresolved_comparison_excerpt",
+              "comparison_context": {
+                "item": null,
+                "portion": null,
+                "unit": "公斤",
+                "amount": "15元",
+                "observation_date": null,
+                "time_topic": "表演时段",
+                "conditions": "外面",
+                "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。"
+              }
+            },
+            "source_relationship": {
+              "left_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "right_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "relationship": "同一整理片段拆分",
+              "independence": "未确认独立",
+              "retelling_clue": null,
+              "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+            },
+            "verdict": "未判定事实矛盾或来源真假；不自动选择胜出来源"
+          }
+        ],
+        "source_relationships": [
+          {
+            "left_source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "right_source_id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          },
+          {
+            "left_source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "right_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          },
+          {
+            "left_source_id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "right_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 11336,
+          "completion_tokens": 1568,
+          "total_tokens": 12904
+        },
+        "elapsed_ms": 11838.919,
+        "review_depth": "deep",
+        "error": null,
+        "execution": "offline_replay",
+        "semantic_pipeline": {
+          "status": "complete",
+          "failure_reason": null,
+          "stage_count": 3
+        }
+      },
+      "quick_tokens": 2300,
+      "deep_tokens": 12904,
+      "quick_sec": 3.59,
+      "deep_sec": 11.84
+    },
+    {
+      "id": "R12",
+      "title": "广州同乐居：为什么回访？（Bad Case 01 复合句拆分修复实测）",
+      "query": "广州同乐居个人为什么回访？",
+      "quick": {
+        "mode": "api",
+        "query": "广州同乐居个人为什么回访？",
+        "action": "search",
+        "answer": "缺少充分证据确认当前营业或local身份。以下为资料片段，不保证到达时营业与体验。",
+        "decision": {
+          "title": "先看建议",
+          "lead": "可以把同乐居菜馆列为候选。",
+          "reasons": [
+            {
+              "text": "已记录的菜品包括：白切鸡、凉拌鱼皮，符合个人口味。",
+              "source_ids": [
+                "2035c8af-3e74-565b-b500-2b847db996ff",
+                "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c"
+              ],
+              "kind": "具体菜品匹配"
+            }
+          ],
+          "next_steps": [
+            "出发前确认当前营业、地址及价格。"
+          ],
+          "caveats": [
+            "历史资料只能作参考，当前营业、地址和价格仍需确认。"
+          ],
+          "suggested_time": null,
+          "origin": "程序依据引用资料整理的条件性建议，不是新增LLM调用",
+          "coverage": {
+            "到访时段": "证据不足或本次未询问",
+            "具体偏好": "可依据菜品记录比较，不代表口味保证",
+            "预算参考": "证据不足或本次未询问",
+            "当前营业": "证据不足或本次未询问",
+            "冲突信息": "证据不足或本次未询问",
+            "地方认可": "证据不足或本次未询问"
+          },
+          "unknown_groups": [
+            {
+              "text": "首次日期未知",
+              "key": "首次日期未知",
+              "entity": "同乐居菜馆",
+              "references": [
+                {
+                  "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+                  "quote": "首次日期未知；次年五一专程打车购买打包",
+                  "locator": "02_Travel_Source_Data.md:11"
+                },
+                {
+                  "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+                  "quote": "首次日期未知；次年五一专程打车购买打包",
+                  "locator": "02_Travel_Source_Data.md:11"
+                }
+              ]
+            }
+          ],
+          "candidate_names": [
+            "同乐居菜馆"
+          ]
+        },
+        "cards": [
+          {
+            "entity_id": "G002",
+            "city": "广州",
+            "name": "同乐居菜馆",
+            "reason": "检索到与问题相关的资料整理片段；非实时推荐榜单",
+            "fields": [
+              {
+                "field": "dish",
+                "value": "白切鸡、凉拌鱼皮，符合个人口味",
+                "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+                "quote": "白切鸡、凉拌鱼皮，符合个人口味",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655386+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:11",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "白切鸡、凉拌鱼皮，符合个人口味"
+                }
+              },
+              {
+                "field": "visit_time",
+                "value": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+                "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+                "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655386+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:11",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": "打包",
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车"
+                }
+              },
+              {
+                "field": "other",
+                "value": "原因是首次体验好",
+                "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+                "quote": "原因是首次体验好",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655386+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:11",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "原因是首次体验好"
+                }
+              },
+              {
+                "field": "dish",
+                "value": "白切鸡、凉拌鱼皮，符合个人口味",
+                "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+                "quote": "白切鸡、凉拌鱼皮，符合个人口味",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655430+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "subjective_evaluation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:11",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "personal_subjective",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "白切鸡、凉拌鱼皮，符合个人口味"
+                }
+              },
+              {
+                "field": "visit_time",
+                "value": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+                "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+                "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655430+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "subjective_evaluation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:11",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "personal_subjective",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": "打包",
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车"
+                }
+              },
+              {
+                "field": "other",
+                "value": "原因是首次体验好",
+                "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+                "quote": "原因是首次体验好",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655430+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "subjective_evaluation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:11",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "personal_subjective",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "原因是首次体验好"
+                }
+              }
+            ],
+            "unknown": {
+              "current_opening_hours": null,
+              "current_address": null,
+              "current_price": null
+            },
+            "limits": "个人经历不能证明普遍口味、当地居民认可或当前营业情况"
+          }
+        ],
+        "claims": [
+          {
+            "field": "dish",
+            "value": "白切鸡、凉拌鱼皮，符合个人口味",
+            "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+            "quote": "白切鸡、凉拌鱼皮，符合个人口味",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655386+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "白切鸡、凉拌鱼皮，符合个人口味"
+            }
+          },
+          {
+            "field": "visit_time",
+            "value": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+            "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+            "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655386+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": "打包",
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车"
+            }
+          },
+          {
+            "field": "other",
+            "value": "原因是首次体验好",
+            "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+            "quote": "原因是首次体验好",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655386+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "原因是首次体验好"
+            }
+          },
+          {
+            "field": "dish",
+            "value": "白切鸡、凉拌鱼皮，符合个人口味",
+            "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+            "quote": "白切鸡、凉拌鱼皮，符合个人口味",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655430+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "subjective_evaluation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "personal_subjective",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "白切鸡、凉拌鱼皮，符合个人口味"
+            }
+          },
+          {
+            "field": "visit_time",
+            "value": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+            "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+            "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655430+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "subjective_evaluation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "personal_subjective",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": "打包",
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车"
+            }
+          },
+          {
+            "field": "other",
+            "value": "原因是首次体验好",
+            "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+            "quote": "原因是首次体验好",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655430+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "subjective_evaluation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "personal_subjective",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "原因是首次体验好"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "2035c8af-3e74-565b-b500-2b847db996ff",
+            "city": "广州",
+            "entity": "同乐居菜馆",
+            "raw": "|G002|同乐居菜馆|白切鸡、凉拌鱼皮，符合个人口味|首次日期未知；次年五一专程打车购买打包，随后乘广州至珠海列车；原因是首次体验好|",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655386+00:00",
+            "status": "trusted",
+            "source_type": "personal_observation",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:G002-obs",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          },
+          {
+            "id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+            "city": "广州",
+            "entity": "同乐居菜馆",
+            "raw": "|G002|同乐居菜馆|白切鸡、凉拌鱼皮，符合个人口味|首次日期未知；次年五一专程打车购买打包，随后乘广州至珠海列车；原因是首次体验好|",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655430+00:00",
+            "status": "trusted",
+            "source_type": "subjective_evaluation",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:G002-eval",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "visit_time",
+            "value": "首次日期未知",
+            "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+            "quote": "首次日期未知；次年五一专程打车购买打包",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655386+00:00",
+            "status": "历史 / 观察日期未知 / 未知说明",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "target_field": "visit_time",
+            "origin": "model_quoted_limitation"
+          },
+          {
+            "field": "visit_time",
+            "value": "首次日期未知",
+            "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+            "quote": "首次日期未知；次年五一专程打车购买打包",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655430+00:00",
+            "status": "历史 / 观察日期未知 / 未知说明",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "subjective_evaluation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "personal_subjective",
+            "target_field": "visit_time",
+            "origin": "model_quoted_limitation"
+          }
+        ],
+        "context_notes": [],
+        "inferences": [
+          {
+            "text": "根据个人历史记录，回访原因可能是首次体验好，且白切鸡、凉拌鱼皮符合个人口味；这是主观评价与历史线索，并非独立核验的普遍结论。",
+            "source_ids": [
+              "2035c8af-3e74-565b-b500-2b847db996ff",
+              "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "association",
+            "references": [
+              {
+                "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+                "quote": "|G002|同乐居菜馆|白切鸡、凉拌鱼皮，符合个人口味|首次日期未知；次年五一专程打车购买打包，随后乘广州至珠海列车；原因是首次体验好|",
+                "locator": "02_Travel_Source_Data.md:11",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+                "quote": "|G002|同乐居菜馆|白切鸡、凉拌鱼皮，符合个人口味|首次日期未知；次年五一专程打车购买打包，随后乘广州至珠海列车；原因是首次体验好|",
+                "locator": "02_Travel_Source_Data.md:11",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          },
+          {
+            "text": "回访发生在次年五一，属于专程打车购买打包，随后乘广州至珠海列车；首次到访日期未知，不能据此推断固定营业安排或当前情况。",
+            "source_ids": [
+              "2035c8af-3e74-565b-b500-2b847db996ff",
+              "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "visit_time",
+            "references": [
+              {
+                "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+                "quote": "|G002|同乐居菜馆|白切鸡、凉拌鱼皮，符合个人口味|首次日期未知；次年五一专程打车购买打包，随后乘广州至珠海列车；原因是首次体验好|",
+                "locator": "02_Travel_Source_Data.md:11",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+                "quote": "|G002|同乐居菜馆|白切鸡、凉拌鱼皮，符合个人口味|首次日期未知；次年五一专程打车购买打包，随后乘广州至珠海列车；原因是首次体验好|",
+                "locator": "02_Travel_Source_Data.md:11",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          }
+        ],
+        "rule_advice": [],
+        "evidence_comparisons": [],
+        "source_relationships": [
+          {
+            "left_source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+            "right_source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+            "relationship": "同一整理片段拆分",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1325,
+          "completion_tokens": 705,
+          "total_tokens": 2030,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 685
+        },
+        "elapsed_ms": 3148.144,
+        "review_depth": "quick",
+        "error": null,
+        "execution": "offline_replay",
+        "semantic_pipeline": {
+          "status": "not_run",
+          "failure_reason": null,
+          "stage_count": 0
+        }
+      },
+      "deep": {
+        "mode": "api",
+        "query": "广州同乐居个人为什么回访？",
+        "action": "search",
+        "answer": "缺少充分证据确认当前营业或local身份。以下为资料片段，不保证到达时营业与体验。",
+        "decision": {
+          "title": "先看建议",
+          "lead": "若你是在了解“广州同乐居个人为什么回访”，历史资料给出的个人说法是：首次体验好，且白切鸡、凉拌鱼皮符合其个人口味；回访发生在次年五一，属于专程打车购买打包，随后乘广州至珠海列车。消费决策上，可把“首次体验好”和“菜品合口味”作为是否尝试的参考线索，但不宜据此认定该店当前品质、价格或营业情况；这是个人主观评价，不是独立核验的普遍结论。",
+          "reasons": [
+            {
+              "text": "已记录的菜品包括：白切鸡、凉拌鱼皮，符合个人口味。",
+              "source_ids": [
+                "2035c8af-3e74-565b-b500-2b847db996ff",
+                "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c"
+              ],
+              "kind": "具体菜品匹配"
+            }
+          ],
+          "next_steps": [
+            "如需当前消费决策，另行核实该店当前营业状态、菜单与价格",
+            "把回访原因仅作为个人偏好参考，不视为普遍保证"
+          ],
+          "caveats": [
+            "以上均为历史整理片段，观察日期未知、未独立核验；首次到访日期未知，当前营业、价格与实时情况也未知，历史不等于当前事实。"
+          ],
+          "suggested_time": null,
+          "origin": "证据复核后LLM综合建议，经同服务一致性复核；非独立事实核验",
+          "coverage": {
+            "到访时段": "证据不足或本次未询问",
+            "具体偏好": "可依据菜品记录比较，不代表口味保证",
+            "预算参考": "证据不足或本次未询问",
+            "当前营业": "证据不足或本次未询问",
+            "冲突信息": "证据不足或本次未询问",
+            "地方认可": "证据不足或本次未询问"
+          },
+          "unknown_groups": [
+            {
+              "text": "首次日期未知",
+              "key": "首次日期未知",
+              "entity": "同乐居菜馆",
+              "references": [
+                {
+                  "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+                  "quote": "首次日期未知；次年五一专程打车购买打包",
+                  "locator": "02_Travel_Source_Data.md:11"
+                },
+                {
+                  "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+                  "quote": "首次日期未知；次年五一专程打车购买打包",
+                  "locator": "02_Travel_Source_Data.md:11"
+                }
+              ]
+            }
+          ],
+          "candidate_names": [
+            "同乐居菜馆"
+          ],
+          "synthesis_source_ids": [
+            "2035c8af-3e74-565b-b500-2b847db996ff",
+            "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c"
+          ]
+        },
+        "cards": [
+          {
+            "entity_id": "G002",
+            "city": "广州",
+            "name": "同乐居菜馆",
+            "reason": "检索到与问题相关的资料整理片段；非实时推荐榜单",
+            "fields": [
+              {
+                "field": "dish",
+                "value": "白切鸡、凉拌鱼皮，符合个人口味",
+                "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+                "quote": "白切鸡、凉拌鱼皮，符合个人口味",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.288714+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:11",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "白切鸡、凉拌鱼皮，符合个人口味"
+                }
+              },
+              {
+                "field": "visit_time",
+                "value": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+                "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+                "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.288714+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:11",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": "打包",
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车"
+                }
+              },
+              {
+                "field": "other",
+                "value": "原因是首次体验好",
+                "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+                "quote": "原因是首次体验好",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.288714+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:11",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "原因是首次体验好"
+                }
+              },
+              {
+                "field": "dish",
+                "value": "白切鸡、凉拌鱼皮，符合个人口味",
+                "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+                "quote": "白切鸡、凉拌鱼皮，符合个人口味",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.288760+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "subjective_evaluation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:11",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "personal_subjective",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "白切鸡、凉拌鱼皮，符合个人口味"
+                }
+              },
+              {
+                "field": "visit_time",
+                "value": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+                "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+                "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.288760+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "subjective_evaluation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:11",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "personal_subjective",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": "打包",
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车"
+                }
+              },
+              {
+                "field": "other",
+                "value": "原因是首次体验好",
+                "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+                "quote": "原因是首次体验好",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.288760+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "subjective_evaluation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:11",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "personal_subjective",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "原因是首次体验好"
+                }
+              }
+            ],
+            "unknown": {
+              "current_opening_hours": null,
+              "current_address": null,
+              "current_price": null
+            },
+            "limits": "个人经历不能证明普遍口味、当地居民认可或当前营业情况"
+          }
+        ],
+        "claims": [
+          {
+            "field": "dish",
+            "value": "白切鸡、凉拌鱼皮，符合个人口味",
+            "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+            "quote": "白切鸡、凉拌鱼皮，符合个人口味",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.288714+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "白切鸡、凉拌鱼皮，符合个人口味"
+            }
+          },
+          {
+            "field": "visit_time",
+            "value": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+            "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+            "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.288714+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": "打包",
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车"
+            }
+          },
+          {
+            "field": "other",
+            "value": "原因是首次体验好",
+            "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+            "quote": "原因是首次体验好",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.288714+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "原因是首次体验好"
+            }
+          },
+          {
+            "field": "dish",
+            "value": "白切鸡、凉拌鱼皮，符合个人口味",
+            "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+            "quote": "白切鸡、凉拌鱼皮，符合个人口味",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.288760+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "subjective_evaluation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "personal_subjective",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "白切鸡、凉拌鱼皮，符合个人口味"
+            }
+          },
+          {
+            "field": "visit_time",
+            "value": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+            "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+            "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.288760+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "subjective_evaluation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "personal_subjective",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": "打包",
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "次年五一专程打车购买打包，随后乘广州至珠海列车"
+            }
+          },
+          {
+            "field": "other",
+            "value": "原因是首次体验好",
+            "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+            "quote": "原因是首次体验好",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.288760+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "subjective_evaluation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "personal_subjective",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "原因是首次体验好"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "2035c8af-3e74-565b-b500-2b847db996ff",
+            "city": "广州",
+            "entity": "同乐居菜馆",
+            "raw": "|G002|同乐居菜馆|白切鸡、凉拌鱼皮，符合个人口味|首次日期未知；次年五一专程打车购买打包，随后乘广州至珠海列车；原因是首次体验好|",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.288714+00:00",
+            "status": "trusted",
+            "source_type": "personal_observation",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:G002-obs",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          },
+          {
+            "id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+            "city": "广州",
+            "entity": "同乐居菜馆",
+            "raw": "|G002|同乐居菜馆|白切鸡、凉拌鱼皮，符合个人口味|首次日期未知；次年五一专程打车购买打包，随后乘广州至珠海列车；原因是首次体验好|",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.288760+00:00",
+            "status": "trusted",
+            "source_type": "subjective_evaluation",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:G002-eval",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "visit_time",
+            "value": "首次日期未知",
+            "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+            "quote": "首次日期未知；次年五一专程打车购买打包",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.288714+00:00",
+            "status": "历史 / 观察日期未知 / 未知说明",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "target_field": "visit_time",
+            "origin": "model_quoted_limitation"
+          },
+          {
+            "field": "visit_time",
+            "value": "首次日期未知",
+            "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+            "quote": "首次日期未知；次年五一专程打车购买打包",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.288760+00:00",
+            "status": "历史 / 观察日期未知 / 未知说明",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "subjective_evaluation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:11",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "personal_subjective",
+            "target_field": "visit_time",
+            "origin": "model_quoted_limitation"
+          }
+        ],
+        "context_notes": [],
+        "inferences": [
+          {
+            "text": "根据个人历史记录，回访原因可能是首次体验好，且白切鸡、凉拌鱼皮符合个人口味；这是个人主观评价，并非独立核验的普遍结论。",
+            "source_ids": [
+              "2035c8af-3e74-565b-b500-2b847db996ff",
+              "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "association",
+            "references": [
+              {
+                "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+                "quote": "|G002|同乐居菜馆|白切鸡、凉拌鱼皮，符合个人口味|首次日期未知；次年五一专程打车购买打包，随后乘广州至珠海列车；原因是首次体验好|",
+                "locator": "02_Travel_Source_Data.md:11",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+                "quote": "|G002|同乐居菜馆|白切鸡、凉拌鱼皮，符合个人口味|首次日期未知；次年五一专程打车购买打包，随后乘广州至珠海列车；原因是首次体验好|",
+                "locator": "02_Travel_Source_Data.md:11",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          },
+          {
+            "text": "回访发生在次年五一，属于专程打车购买打包，随后乘广州至珠海列车；首次到访日期未知，当前营业与价格情况也未知，需另行核实。",
+            "source_ids": [
+              "2035c8af-3e74-565b-b500-2b847db996ff",
+              "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "verification",
+            "references": [
+              {
+                "source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+                "quote": "|G002|同乐居菜馆|白切鸡、凉拌鱼皮，符合个人口味|首次日期未知；次年五一专程打车购买打包，随后乘广州至珠海列车；原因是首次体验好|",
+                "locator": "02_Travel_Source_Data.md:11",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+                "quote": "|G002|同乐居菜馆|白切鸡、凉拌鱼皮，符合个人口味|首次日期未知；次年五一专程打车购买打包，随后乘广州至珠海列车；原因是首次体验好|",
+                "locator": "02_Travel_Source_Data.md:11",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          }
+        ],
+        "rule_advice": [],
+        "evidence_comparisons": [],
+        "source_relationships": [
+          {
+            "left_source_id": "2035c8af-3e74-565b-b500-2b847db996ff",
+            "right_source_id": "ea2cb7c4-c422-59fa-be6f-4e8de079dc2c",
+            "relationship": "同一整理片段拆分",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 11123,
+          "completion_tokens": 1551,
+          "total_tokens": 12674
+        },
+        "elapsed_ms": 8690.452,
+        "review_depth": "deep",
+        "error": null,
+        "execution": "offline_replay",
+        "semantic_pipeline": {
+          "status": "complete",
+          "failure_reason": null,
+          "stage_count": 3
+        }
+      },
+      "quick_tokens": 2030,
+      "deep_tokens": 12674,
+      "quick_sec": 3.15,
+      "deep_sec": 8.69
+    },
+    {
+      "id": "R15",
+      "title": "喀什亚瓦格市场：明天上午 10 点会有纪录片氛围吗？（昼夜场景对照）",
+      "query": "亚瓦格市场明天10点会有纪录片那样的氛围吗？",
+      "quick": {
+        "mode": "api",
+        "query": "亚瓦格市场明天10点会有纪录片那样的氛围吗？",
+        "action": "search",
+        "answer": "缺少充分证据确认当前营业或local身份。以下为资料片段，不保证到达时营业与体验。",
+        "decision": {
+          "title": "先看建议",
+          "lead": "无法确认你计划到访时的热闹程度。若想体验纪录片里的市集氛围，可以把亚瓦格街道跳蚤市场列为候选，并优先考虑傍晚或夜间；这是根据夜景与白天到访差异作出的推断，不是营业安排。",
+          "reasons": [
+            {
+              "text": "纪录片整理记录夜间场景；个人白天到访时很多商贩未营业、游客较少。",
+              "source_ids": [
+                "10204e14-847c-51dd-8d64-1fc9b88f1635",
+                "38f2eafb-2c37-50ca-9a80-bda776605c9a"
+              ],
+              "kind": "跨来源时段关联"
+            }
+          ],
+          "next_steps": [
+            "向商家确认你计划到访时的出炉或表演安排。",
+            "出发前确认当前营业、地址及价格。"
+          ],
+          "caveats": [
+            "缺少充分证据确认当前营业情况，请先核实后再决定。"
+          ],
+          "suggested_time": "傍晚或夜间（推断，当前情况待确认）",
+          "origin": "程序依据引用资料整理的条件性建议，不是新增LLM调用",
+          "coverage": {
+            "到访时段": "已做跨内容条件性推断",
+            "具体偏好": "证据不足或本次未询问",
+            "预算参考": "证据不足或本次未询问",
+            "当前营业": "证据不足或本次未询问",
+            "冲突信息": "证据不足或本次未询问",
+            "地方认可": "证据不足或本次未询问"
+          },
+          "unknown_groups": [
+            {
+              "text": "具体几点未知",
+              "key": "具体几点未知",
+              "entity": "亚瓦格街道跳蚤市场",
+              "references": [
+                {
+                  "source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+                  "quote": "具体几点未知",
+                  "locator": "02_Travel_Source_Data.md:26"
+                }
+              ]
+            },
+            {
+              "text": "当前状态未知",
+              "key": "当前状态未知",
+              "entity": "亚瓦格街道跳蚤市场",
+              "references": [
+                {
+                  "source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+                  "quote": "当前状态未知",
+                  "locator": "02_Travel_Source_Data.md:27"
+                }
+              ]
+            }
+          ],
+          "candidate_names": [
+            "亚瓦格街道跳蚤市场"
+          ]
+        },
+        "cards": [
+          {
+            "entity_id": "K002",
+            "city": "喀什",
+            "name": "亚瓦格街道跳蚤市场",
+            "reason": "检索到与问题相关的资料整理片段；非实时推荐榜单",
+            "fields": [
+              {
+                "field": "visit_time",
+                "value": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少",
+                "source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+                "quote": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655704+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:26",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": "市集时段与氛围观察",
+                  "conditions": "白天到访",
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少"
+                }
+              },
+              {
+                "field": "experience",
+                "value": "截图17:09/29:57展示夜间场景",
+                "source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+                "quote": "截图17:09/29:57展示夜间场景",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655682+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "historical_video",
+                "source_url": "https://www.bilibili.com/video/BV1hz4y1572U/",
+                "locator": "02_Travel_Source_Data.md:25",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": "市集时段与氛围观察",
+                  "conditions": "夜间场景",
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "截图17:09/29:57展示夜间场景"
+                }
+              },
+              {
+                "field": "visit_time",
+                "value": "傍晚或夜间建议是推断，不是营业时间事实",
+                "source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+                "quote": "傍晚或夜间建议是推断，不是营业时间事实",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655733+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "inference",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:27",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "handoff_inference",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": "开门/营业时间",
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "傍晚或夜间建议是推断，不是营业时间事实"
+                }
+              }
+            ],
+            "unknown": {
+              "current_opening_hours": null,
+              "current_address": null,
+              "current_price": null
+            },
+            "limits": "个人经历不能证明普遍口味、当地居民认可或当前营业情况"
+          }
+        ],
+        "claims": [
+          {
+            "field": "visit_time",
+            "value": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少",
+            "source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+            "quote": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655704+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:26",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": "市集时段与氛围观察",
+              "conditions": "白天到访",
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少"
+            }
+          },
+          {
+            "field": "experience",
+            "value": "截图17:09/29:57展示夜间场景",
+            "source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+            "quote": "截图17:09/29:57展示夜间场景",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655682+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "historical_video",
+            "source_url": "https://www.bilibili.com/video/BV1hz4y1572U/",
+            "locator": "02_Travel_Source_Data.md:25",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": "市集时段与氛围观察",
+              "conditions": "夜间场景",
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "截图17:09/29:57展示夜间场景"
+            }
+          },
+          {
+            "field": "visit_time",
+            "value": "傍晚或夜间建议是推断，不是营业时间事实",
+            "source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+            "quote": "傍晚或夜间建议是推断，不是营业时间事实",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655733+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "inference",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:27",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "handoff_inference",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": "开门/营业时间",
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "傍晚或夜间建议是推断，不是营业时间事实"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+            "city": "喀什",
+            "entity": "亚瓦格街道跳蚤市场",
+            "raw": "- 用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少，买了3元酸奶刨冰。具体几点未知。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655704+00:00",
+            "status": "trusted",
+            "source_type": "personal_observation",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:26",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K002-obs",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          },
+          {
+            "id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+            "city": "喀什",
+            "entity": "亚瓦格街道跳蚤市场",
+            "raw": "- 食贫道《南疆吃饭故事》，2023-09-12，https://www.bilibili.com/video/BV1hz4y1572U/ ，截图17:09/29:57展示夜间场景。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655682+00:00",
+            "status": "trusted",
+            "source_type": "historical_video",
+            "platform": "B站",
+            "title": "南疆吃饭故事",
+            "author": "食贫道",
+            "source_url": "https://www.bilibili.com/video/BV1hz4y1572U/",
+            "published_at": "2023-09-12",
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:25",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K002-video",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          },
+          {
+            "id": "398bd899-5468-5714-9847-5aedef4ec17d",
+            "city": "喀什",
+            "entity": "亚瓦格街道跳蚤市场",
+            "raw": "- 傍晚或夜间建议是推断，不是营业时间事实；当前状态未知。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655733+00:00",
+            "status": "trusted",
+            "source_type": "inference",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:27",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K002-infer",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "visit_time",
+            "value": "具体几点未知",
+            "source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+            "quote": "具体几点未知",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655704+00:00",
+            "status": "历史 / 观察日期未知 / 未知说明",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:26",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "target_field": "visit_time",
+            "origin": "model_quoted_limitation"
+          },
+          {
+            "field": "opening_hours",
+            "value": "当前状态未知",
+            "source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+            "quote": "当前状态未知",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655733+00:00",
+            "status": "历史 / 观察日期未知 / 未知说明",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "inference",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:27",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "handoff_inference",
+            "target_field": "opening_hours",
+            "origin": "model_quoted_limitation"
+          }
+        ],
+        "context_notes": [],
+        "inferences": [
+          {
+            "text": "纪录片画面为夜间场景，而白天到访记录显示商贩多未营业、游客较少；因此明天10点能否呈现纪录片氛围存在不确定性，更接近白天冷清状态的可能性较高。",
+            "source_ids": [
+              "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+              "10204e14-847c-51dd-8d64-1fc9b88f1635"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "visit_time",
+            "references": [
+              {
+                "source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+                "quote": "- 用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少，买了3元酸奶刨冰。具体几点未知。",
+                "locator": "02_Travel_Source_Data.md:26",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+                "quote": "- 食贫道《南疆吃饭故事》，2023-09-12，https://www.bilibili.com/video/BV1hz4y1572U/ ，截图17:09/29:57展示夜间场景。",
+                "locator": "02_Travel_Source_Data.md:25",
+                "source_url": "https://www.bilibili.com/video/BV1hz4y1572U/",
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          },
+          {
+            "text": "傍晚或夜间更接近纪录片氛围只是基于历史视频的推断，并非营业时间事实；明天10点的实际营业与市集状态需另行核实。",
+            "source_ids": [
+              "10204e14-847c-51dd-8d64-1fc9b88f1635",
+              "398bd899-5468-5714-9847-5aedef4ec17d"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "verification",
+            "references": [
+              {
+                "source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+                "quote": "- 食贫道《南疆吃饭故事》，2023-09-12，https://www.bilibili.com/video/BV1hz4y1572U/ ，截图17:09/29:57展示夜间场景。",
+                "locator": "02_Travel_Source_Data.md:25",
+                "source_url": "https://www.bilibili.com/video/BV1hz4y1572U/",
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+                "quote": "- 傍晚或夜间建议是推断，不是营业时间事实；当前状态未知。",
+                "locator": "02_Travel_Source_Data.md:27",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          }
+        ],
+        "rule_advice": [],
+        "evidence_comparisons": [
+          {
+            "entity": "亚瓦格街道跳蚤市场",
+            "field": "visit_time",
+            "category": "比较口径不同",
+            "reason": "到访、首炉、开门、表演和市集观察不能互相替代。",
+            "left": {
+              "field": "visit_time",
+              "value": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少",
+              "source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+              "quote": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少",
+              "observed_at": null,
+              "ingested_at": "2026-11-27T09:01:16.655704+00:00",
+              "status": "历史 / 观察日期未知",
+              "verification": "未核验信息：仅核对片段一致性，未实时核验",
+              "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+              "source_type": "personal_observation",
+              "source_url": null,
+              "locator": "02_Travel_Source_Data.md:26",
+              "text_nature": "reconstructed_summary",
+              "claim_type": "source_assertion",
+              "comparison_context": {
+                "item": null,
+                "portion": null,
+                "unit": null,
+                "amount": null,
+                "observation_date": null,
+                "time_topic": "市集时段与氛围观察",
+                "conditions": "白天到访",
+                "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                "quote": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少"
+              }
+            },
+            "right": {
+              "field": "visit_time",
+              "value": "傍晚或夜间建议是推断，不是营业时间事实",
+              "source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+              "quote": "傍晚或夜间建议是推断，不是营业时间事实",
+              "observed_at": null,
+              "ingested_at": "2026-11-27T09:01:16.655733+00:00",
+              "status": "历史 / 观察日期未知",
+              "verification": "未核验信息：仅核对片段一致性，未实时核验",
+              "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+              "source_type": "inference",
+              "source_url": null,
+              "locator": "02_Travel_Source_Data.md:27",
+              "text_nature": "reconstructed_summary",
+              "claim_type": "handoff_inference",
+              "comparison_context": {
+                "item": null,
+                "portion": null,
+                "unit": null,
+                "amount": null,
+                "observation_date": null,
+                "time_topic": "开门/营业时间",
+                "conditions": null,
+                "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                "quote": "傍晚或夜间建议是推断，不是营业时间事实"
+              }
+            },
+            "source_relationship": {
+              "left_source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+              "right_source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+              "relationship": "同一交接文档中的不同记录",
+              "independence": "未确认独立",
+              "retelling_clue": null,
+              "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+            },
+            "verdict": "未判定事实矛盾或来源真假；不自动选择胜出来源"
+          },
+          {
+            "entity": "亚瓦格街道跳蚤市场",
+            "field": "timing",
+            "category": "适用条件不同",
+            "reason": "两条记录对应的时段与场景不同（纪录片夜间场景 vs 个人白天到访），不能据此断言当前营业或特定上午的热闹程度。",
+            "left": {
+              "source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+              "field": "timing",
+              "value": "纪录片展示夜间场景",
+              "quote": "- 食贫道《南疆吃饭故事》，2023-09-12，https://www.bilibili.com/video/BV1hz4y1572U/ ，截图17:09/29:57展示夜间场景。",
+              "origin": "program_comparison_excerpt",
+              "comparison_context": {
+                "item": null,
+                "portion": null,
+                "unit": null,
+                "amount": null,
+                "observation_date": null,
+                "time_topic": "市集时段与氛围观察",
+                "conditions": "夜间场景",
+                "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                "quote": "- 食贫道《南疆吃饭故事》，2023-09-12，https://www.bilibili.com/video/BV1hz4y1572U/ ，截图17:09/29:57展示夜间场景。"
+              }
+            },
+            "right": {
+              "source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+              "field": "timing",
+              "value": "个人白天到访，很多商贩未营业",
+              "quote": "- 用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少，买了3元酸奶刨冰。具体几点未知。",
+              "origin": "program_comparison_excerpt",
+              "comparison_context": {
+                "item": null,
+                "portion": null,
+                "unit": null,
+                "amount": null,
+                "observation_date": null,
+                "time_topic": "市集时段与氛围观察",
+                "conditions": "白天到访",
+                "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                "quote": "- 用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少，买了3元酸奶刨冰。具体几点未知。"
+              }
+            },
+            "source_relationship": {
+              "left_source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+              "right_source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+              "relationship": "同一交接文档中的不同记录",
+              "independence": "未确认独立",
+              "retelling_clue": null,
+              "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+            },
+            "verdict": "未判定事实矛盾或来源真假；不自动选择胜出来源"
+          }
+        ],
+        "source_relationships": [
+          {
+            "left_source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+            "right_source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          },
+          {
+            "left_source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+            "right_source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          },
+          {
+            "left_source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+            "right_source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1626,
+          "completion_tokens": 548,
+          "total_tokens": 2174,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 986
+        },
+        "elapsed_ms": 3157.207,
+        "review_depth": "quick",
+        "error": null,
+        "execution": "offline_replay",
+        "semantic_pipeline": {
+          "status": "not_run",
+          "failure_reason": null,
+          "stage_count": 0
+        }
+      },
+      "deep": {
+        "mode": "api",
+        "query": "亚瓦格市场明天10点会有纪录片那样的氛围吗？",
+        "action": "search",
+        "answer": "缺少充分证据确认当前营业或local身份。以下为资料片段，不保证到达时营业与体验。",
+        "decision": {
+          "title": "先看建议",
+          "lead": "不建议把“明天10点能看到纪录片式氛围”当作确定预期。历史资料里，纪录片画面呈现的是夜间场景；而个人白天到访时，很多商贩未营业、游客较少。两者时段不同，不能直接推出上午10点会有同样热闹氛围。若你主要想感受纪录片里的市集气氛，可把上午10点视为不确定选项，并准备傍晚或夜间作为备选；但这只是基于历史画面的推断，不是营业时间保证。出发前先核实当天是否营业、10点前后摊贩出摊情况，再决定行程。",
+          "reasons": [
+            {
+              "text": "纪录片整理记录夜间场景；个人白天到访时很多商贩未营业、游客较少。",
+              "source_ids": [
+                "10204e14-847c-51dd-8d64-1fc9b88f1635",
+                "38f2eafb-2c37-50ca-9a80-bda776605c9a"
+              ],
+              "kind": "跨来源时段关联"
+            }
+          ],
+          "next_steps": [
+            "出发前核实明天市场是否营业及10点前后摊贩出摊情况",
+            "若主要追求纪录片式氛围，可将傍晚或夜间作为备选，但需另行确认当时实际营业与人流"
+          ],
+          "caveats": [
+            "关键未知：白天到访的具体几点未知，市场当前营业状态未知；所有资料均为历史且未独立核验，历史不等于当前事实。"
+          ],
+          "suggested_time": "傍晚或夜间（推断，当前情况待确认）",
+          "origin": "证据复核后LLM综合建议，经同服务一致性复核；非独立事实核验",
+          "coverage": {
+            "到访时段": "已做跨内容条件性推断",
+            "具体偏好": "证据不足或本次未询问",
+            "预算参考": "证据不足或本次未询问",
+            "当前营业": "证据不足或本次未询问",
+            "冲突信息": "证据不足或本次未询问",
+            "地方认可": "证据不足或本次未询问"
+          },
+          "unknown_groups": [
+            {
+              "text": "具体几点未知",
+              "key": "具体几点未知",
+              "entity": "亚瓦格街道跳蚤市场",
+              "references": [
+                {
+                  "source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+                  "quote": "具体几点未知",
+                  "locator": "02_Travel_Source_Data.md:26"
+                }
+              ]
+            },
+            {
+              "text": "当前状态未知",
+              "key": "当前状态未知",
+              "entity": "亚瓦格街道跳蚤市场",
+              "references": [
+                {
+                  "source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+                  "quote": "当前状态未知",
+                  "locator": "02_Travel_Source_Data.md:27"
+                }
+              ]
+            }
+          ],
+          "candidate_names": [
+            "亚瓦格街道跳蚤市场"
+          ],
+          "synthesis_source_ids": [
+            "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+            "10204e14-847c-51dd-8d64-1fc9b88f1635"
+          ]
+        },
+        "cards": [
+          {
+            "entity_id": "K002",
+            "city": "喀什",
+            "name": "亚瓦格街道跳蚤市场",
+            "reason": "检索到与问题相关的资料整理片段；非实时推荐榜单",
+            "fields": [
+              {
+                "field": "visit_time",
+                "value": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少",
+                "source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+                "quote": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.289034+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:26",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": "市集时段与氛围观察",
+                  "conditions": "白天到访",
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少"
+                }
+              },
+              {
+                "field": "experience",
+                "value": "截图17:09/29:57展示夜间场景",
+                "source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+                "quote": "截图17:09/29:57展示夜间场景",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.289013+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "historical_video",
+                "source_url": "https://www.bilibili.com/video/BV1hz4y1572U/",
+                "locator": "02_Travel_Source_Data.md:25",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": "市集时段与氛围观察",
+                  "conditions": "夜间场景",
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "截图17:09/29:57展示夜间场景"
+                }
+              }
+            ],
+            "unknown": {
+              "current_opening_hours": null,
+              "current_address": null,
+              "current_price": null
+            },
+            "limits": "个人经历不能证明普遍口味、当地居民认可或当前营业情况"
+          }
+        ],
+        "claims": [
+          {
+            "field": "visit_time",
+            "value": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少",
+            "source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+            "quote": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289034+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:26",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": "市集时段与氛围观察",
+              "conditions": "白天到访",
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少"
+            }
+          },
+          {
+            "field": "experience",
+            "value": "截图17:09/29:57展示夜间场景",
+            "source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+            "quote": "截图17:09/29:57展示夜间场景",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289013+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "historical_video",
+            "source_url": "https://www.bilibili.com/video/BV1hz4y1572U/",
+            "locator": "02_Travel_Source_Data.md:25",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": "市集时段与氛围观察",
+              "conditions": "夜间场景",
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "截图17:09/29:57展示夜间场景"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+            "city": "喀什",
+            "entity": "亚瓦格街道跳蚤市场",
+            "raw": "- 用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少，买了3元酸奶刨冰。具体几点未知。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289034+00:00",
+            "status": "trusted",
+            "source_type": "personal_observation",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:26",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K002-obs",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          },
+          {
+            "id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+            "city": "喀什",
+            "entity": "亚瓦格街道跳蚤市场",
+            "raw": "- 食贫道《南疆吃饭故事》，2023-09-12，https://www.bilibili.com/video/BV1hz4y1572U/ ，截图17:09/29:57展示夜间场景。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289013+00:00",
+            "status": "trusted",
+            "source_type": "historical_video",
+            "platform": "B站",
+            "title": "南疆吃饭故事",
+            "author": "食贫道",
+            "source_url": "https://www.bilibili.com/video/BV1hz4y1572U/",
+            "published_at": "2023-09-12",
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:25",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K002-video",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          },
+          {
+            "id": "398bd899-5468-5714-9847-5aedef4ec17d",
+            "city": "喀什",
+            "entity": "亚瓦格街道跳蚤市场",
+            "raw": "- 傍晚或夜间建议是推断，不是营业时间事实；当前状态未知。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289065+00:00",
+            "status": "trusted",
+            "source_type": "inference",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:27",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K002-infer",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "visit_time",
+            "value": "具体几点未知",
+            "source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+            "quote": "具体几点未知",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289034+00:00",
+            "status": "历史 / 观察日期未知 / 未知说明",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:26",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "target_field": "visit_time",
+            "origin": "model_quoted_limitation"
+          },
+          {
+            "field": "opening_hours",
+            "value": "当前状态未知",
+            "source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+            "quote": "当前状态未知",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289065+00:00",
+            "status": "历史 / 观察日期未知 / 未知说明",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "inference",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:27",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "handoff_inference",
+            "target_field": "opening_hours",
+            "origin": "model_quoted_limitation"
+          }
+        ],
+        "context_notes": [
+          {
+            "field": "opening_hours",
+            "value": "傍晚或夜间建议是推断，不是营业时间事实",
+            "source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+            "quote": "傍晚或夜间建议是推断，不是营业时间事实",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289065+00:00",
+            "status": "历史 / 观察日期未知 / 仅供上下文，不填入本店事实字段",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "inference",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:27",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "handoff_inference"
+          }
+        ],
+        "inferences": [
+          {
+            "text": "纪录片画面为夜间场景，而个人白天到访时商贩多未营业、游客较少；因此明天10点能否呈现纪录片氛围存在较大不确定性，不能保证。",
+            "source_ids": [
+              "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+              "10204e14-847c-51dd-8d64-1fc9b88f1635"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "conflict",
+            "references": [
+              {
+                "source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+                "quote": "- 用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少，买了3元酸奶刨冰。具体几点未知。",
+                "locator": "02_Travel_Source_Data.md:26",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+                "quote": "- 食贫道《南疆吃饭故事》，2023-09-12，https://www.bilibili.com/video/BV1hz4y1572U/ ，截图17:09/29:57展示夜间场景。",
+                "locator": "02_Travel_Source_Data.md:25",
+                "source_url": "https://www.bilibili.com/video/BV1hz4y1572U/",
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          },
+          {
+            "text": "若目标是纪录片式氛围，可考虑傍晚或夜间前往，但这只是基于历史画面的推断，并非营业时间事实。",
+            "source_ids": [
+              "10204e14-847c-51dd-8d64-1fc9b88f1635",
+              "398bd899-5468-5714-9847-5aedef4ec17d"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "visit_time",
+            "references": [
+              {
+                "source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+                "quote": "- 食贫道《南疆吃饭故事》，2023-09-12，https://www.bilibili.com/video/BV1hz4y1572U/ ，截图17:09/29:57展示夜间场景。",
+                "locator": "02_Travel_Source_Data.md:25",
+                "source_url": "https://www.bilibili.com/video/BV1hz4y1572U/",
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+                "quote": "- 傍晚或夜间建议是推断，不是营业时间事实；当前状态未知。",
+                "locator": "02_Travel_Source_Data.md:27",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          },
+          {
+            "text": "出发前需核实明天该市场是否营业及10点前后摊贩出摊情况，当前状态未知。",
+            "source_ids": [
+              "398bd899-5468-5714-9847-5aedef4ec17d"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "verification",
+            "references": [
+              {
+                "source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+                "quote": "- 傍晚或夜间建议是推断，不是营业时间事实；当前状态未知。",
+                "locator": "02_Travel_Source_Data.md:27",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          }
+        ],
+        "rule_advice": [],
+        "evidence_comparisons": [
+          {
+            "entity": "亚瓦格街道跳蚤市场",
+            "field": "timing",
+            "category": "适用条件不同",
+            "reason": "两条记录对应的时段与场景不同（纪录片夜间场景 vs 个人白天到访），不能据此断言当前营业或特定上午的热闹程度。",
+            "left": {
+              "source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+              "field": "timing",
+              "value": "纪录片展示夜间场景",
+              "quote": "- 食贫道《南疆吃饭故事》，2023-09-12，https://www.bilibili.com/video/BV1hz4y1572U/ ，截图17:09/29:57展示夜间场景。",
+              "origin": "program_comparison_excerpt",
+              "comparison_context": {
+                "item": null,
+                "portion": null,
+                "unit": null,
+                "amount": null,
+                "observation_date": null,
+                "time_topic": "市集时段与氛围观察",
+                "conditions": "夜间场景",
+                "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                "quote": "- 食贫道《南疆吃饭故事》，2023-09-12，https://www.bilibili.com/video/BV1hz4y1572U/ ，截图17:09/29:57展示夜间场景。"
+              }
+            },
+            "right": {
+              "source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+              "field": "timing",
+              "value": "个人白天到访，很多商贩未营业",
+              "quote": "- 用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少，买了3元酸奶刨冰。具体几点未知。",
+              "origin": "program_comparison_excerpt",
+              "comparison_context": {
+                "item": null,
+                "portion": null,
+                "unit": null,
+                "amount": null,
+                "observation_date": null,
+                "time_topic": "市集时段与氛围观察",
+                "conditions": "白天到访",
+                "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                "quote": "- 用户为体验纪录片市集而白天到访，很多商贩未营业，游客较少，买了3元酸奶刨冰。具体几点未知。"
+              }
+            },
+            "source_relationship": {
+              "left_source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+              "right_source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+              "relationship": "同一交接文档中的不同记录",
+              "independence": "未确认独立",
+              "retelling_clue": null,
+              "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+            },
+            "verdict": "未判定事实矛盾或来源真假；不自动选择胜出来源"
+          }
+        ],
+        "source_relationships": [
+          {
+            "left_source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+            "right_source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          },
+          {
+            "left_source_id": "38f2eafb-2c37-50ca-9a80-bda776605c9a",
+            "right_source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          },
+          {
+            "left_source_id": "10204e14-847c-51dd-8d64-1fc9b88f1635",
+            "right_source_id": "398bd899-5468-5714-9847-5aedef4ec17d",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 9310,
+          "completion_tokens": 1248,
+          "total_tokens": 10558
+        },
+        "elapsed_ms": 9226.913,
+        "review_depth": "deep",
+        "error": null,
+        "execution": "offline_replay",
+        "semantic_pipeline": {
+          "status": "complete",
+          "failure_reason": null,
+          "stage_count": 3
+        }
+      },
+      "quick_tokens": 2174,
+      "deep_tokens": 10558,
+      "quick_sec": 3.16,
+      "deep_sec": 9.23
+    },
+    {
+      "id": "R24",
+      "title": "喀什古地茶馆：店内 40 元 vs 外面 15 元对应什么商品？（未知拒答边界）",
+      "query": "喀什古地茶馆店内40元外面15元对应什么商品？",
+      "quick": {
+        "mode": "api",
+        "query": "喀什古地茶馆店内40元外面15元对应什么商品？",
+        "action": "search",
+        "answer": "缺少充分证据确认当前营业或local身份。以下为资料片段，不保证到达时营业与体验。",
+        "decision": {
+          "title": "先看建议",
+          "lead": "无法确定店内40元/公斤与外面15元/公斤对应什么商品。不要把这组商品未明的对比直接当成茶价；需向记录者或商家确认商品名称、计价单位与当前价格。",
+          "reasons": [
+            {
+              "text": "资料明确写了“具体对应商品待确认”。",
+              "source_ids": [
+                "5c31d9c8-b2e3-545c-827c-e6918be93727"
+              ],
+              "kind": "未知商品归属"
+            }
+          ],
+          "next_steps": [
+            "出发前确认当前营业、地址及价格。"
+          ],
+          "caveats": [
+            "历史资料只能作参考，当前营业、地址和价格仍需确认。"
+          ],
+          "suggested_time": null,
+          "origin": "程序依据引用资料整理的条件性建议，不是新增LLM调用",
+          "coverage": {
+            "到访时段": "证据不足或本次未询问",
+            "具体偏好": "证据不足或本次未询问",
+            "预算参考": "证据不足或本次未询问",
+            "当前营业": "证据不足或本次未询问",
+            "冲突信息": "证据不足或本次未询问",
+            "地方认可": "证据不足或本次未询问"
+          },
+          "unknown_groups": [
+            {
+              "text": "具体对应商品待确认",
+              "key": "具体对应商品待确认",
+              "entity": "民间乐师古地茶馆",
+              "references": [
+                {
+                  "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                  "quote": "店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。",
+                  "locator": "02_Travel_Source_Data.md:40"
+                }
+              ]
+            }
+          ],
+          "candidate_names": [
+            "民间乐师古地茶馆"
+          ]
+        },
+        "cards": [
+          {
+            "entity_id": "K005",
+            "city": "喀什",
+            "name": "民间乐师古地茶馆",
+            "reason": "检索到与问题相关的资料整理片段；非实时推荐榜单",
+            "fields": [
+              {
+                "field": "visit_time",
+                "value": "体验时段不等于固定表演时间",
+                "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                "quote": "体验时段不等于固定表演时间。",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655980+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "unresolved_comparison",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:40",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": "表演时段",
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "体验时段不等于固定表演时间。"
+                }
+              },
+              {
+                "field": "experience",
+                "value": "个人体验17:30–19:30，阳台现场乐师表演及互动",
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655924+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:39",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": "表演时段",
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动"
+                }
+              },
+              {
+                "field": "price",
+                "value": "藏红花冰糖茶68元一壶",
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "藏红花冰糖茶68元一壶",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655924+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:39",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": "藏红花冰糖茶",
+                  "portion": null,
+                  "unit": "一壶",
+                  "amount": "68元",
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "藏红花冰糖茶68元一壶"
+                }
+              },
+              {
+                "field": "other",
+                "value": "后续购买茶叶和冰糖",
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "后续购买茶叶和冰糖。",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T09:01:16.655924+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:39",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "后续购买茶叶和冰糖。"
+                }
+              }
+            ],
+            "unknown": {
+              "current_opening_hours": null,
+              "current_address": null,
+              "current_price": null
+            },
+            "limits": "个人经历不能证明普遍口味、当地居民认可或当前营业情况"
+          }
+        ],
+        "claims": [
+          {
+            "field": "visit_time",
+            "value": "体验时段不等于固定表演时间",
+            "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "quote": "体验时段不等于固定表演时间。",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655980+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "unresolved_comparison",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": "表演时段",
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "体验时段不等于固定表演时间。"
+            }
+          },
+          {
+            "field": "experience",
+            "value": "个人体验17:30–19:30，阳台现场乐师表演及互动",
+            "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655924+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": "表演时段",
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动"
+            }
+          },
+          {
+            "field": "price",
+            "value": "藏红花冰糖茶68元一壶",
+            "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "quote": "藏红花冰糖茶68元一壶",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655924+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": "藏红花冰糖茶",
+              "portion": null,
+              "unit": "一壶",
+              "amount": "68元",
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "藏红花冰糖茶68元一壶"
+            }
+          },
+          {
+            "field": "other",
+            "value": "后续购买茶叶和冰糖",
+            "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "quote": "后续购买茶叶和冰糖。",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655924+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "后续购买茶叶和冰糖。"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "city": "喀什",
+            "entity": "民间乐师古地茶馆",
+            "raw": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655980+00:00",
+            "status": "trusted",
+            "source_type": "unresolved_comparison",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K005-unclear",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          },
+          {
+            "id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "city": "喀什",
+            "entity": "民间乐师古地茶馆",
+            "raw": "- 来源：破产兄弟石头&大yao；为体验茶馆文化与现场音乐前往。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655902+00:00",
+            "status": "trusted",
+            "source_type": "discovery_reference",
+            "platform": null,
+            "title": null,
+            "author": "破产兄弟石头&大yao",
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:38",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K005-discovery",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          },
+          {
+            "id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "city": "喀什",
+            "entity": "民间乐师古地茶馆",
+            "raw": "- 个人体验17:30–19:30，阳台现场乐师表演及互动；藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655924+00:00",
+            "status": "trusted",
+            "source_type": "personal_observation",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K005-obs",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "other",
+            "value": "具体对应商品待确认",
+            "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "quote": "店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655980+00:00",
+            "status": "历史 / 观察日期未知 / 未知说明",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "unresolved_comparison",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "target_field": "item_identity",
+            "origin": "model_quoted_limitation"
+          }
+        ],
+        "context_notes": [
+          {
+            "field": "price",
+            "value": "店内40元/公斤、外面15元/公斤的对比记录",
+            "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "quote": "店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T09:01:16.655980+00:00",
+            "status": "历史 / 观察日期未知 / 仅供上下文，不填入本店事实字段",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "unresolved_comparison",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion"
+          }
+        ],
+        "inferences": [
+          {
+            "text": "现有资料只记录了店内40元/公斤与外面15元/公斤的价格对比，并明确标注具体商品待确认，因此无法确定该商品是茶、茶叶、冰糖或其他商品。",
+            "source_ids": [
+              "5c31d9c8-b2e3-545c-827c-e6918be93727"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "verification",
+            "references": [
+              {
+                "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+                "locator": "02_Travel_Source_Data.md:40",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          },
+          {
+            "text": "资料提到藏红花冰糖茶68元一壶，以及后续购买茶叶和冰糖，但这些价格与40元/15元每公斤的对比没有直接对应关系，不能据此认定该商品。",
+            "source_ids": [
+              "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "464062c6-ebea-50cb-b49c-910d6493115a"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "association",
+            "references": [
+              {
+                "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+                "locator": "02_Travel_Source_Data.md:40",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "- 个人体验17:30–19:30，阳台现场乐师表演及互动；藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。",
+                "locator": "02_Travel_Source_Data.md:39",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          },
+          {
+            "text": "40元/公斤与15元/公斤均为历史记录，当前实际价格和对应商品仍需向店家核实。",
+            "source_ids": [
+              "5c31d9c8-b2e3-545c-827c-e6918be93727"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "verification",
+            "references": [
+              {
+                "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+                "locator": "02_Travel_Source_Data.md:40",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          }
+        ],
+        "rule_advice": [],
+        "evidence_comparisons": [
+          {
+            "entity": "民间乐师古地茶馆",
+            "field": "price",
+            "category": "商品未明，不可直接比较",
+            "reason": "资料明确标注对应商品待确认，且位置/渠道不同；不能据此认定同商品差价或本店茶价。",
+            "left": {
+              "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "field": "price",
+              "value": "店内40元/公斤",
+              "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+              "origin": "unresolved_comparison_excerpt",
+              "comparison_context": {
+                "item": null,
+                "portion": null,
+                "unit": "公斤",
+                "amount": "40元",
+                "observation_date": null,
+                "time_topic": "表演时段",
+                "conditions": "店内",
+                "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。"
+              }
+            },
+            "right": {
+              "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "field": "price",
+              "value": "外面15元/公斤",
+              "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+              "origin": "unresolved_comparison_excerpt",
+              "comparison_context": {
+                "item": null,
+                "portion": null,
+                "unit": "公斤",
+                "amount": "15元",
+                "observation_date": null,
+                "time_topic": "表演时段",
+                "conditions": "外面",
+                "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。"
+              }
+            },
+            "source_relationship": {
+              "left_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "right_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "relationship": "同一整理片段拆分",
+              "independence": "未确认独立",
+              "retelling_clue": null,
+              "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+            },
+            "verdict": "未判定事实矛盾或来源真假；不自动选择胜出来源"
+          }
+        ],
+        "source_relationships": [
+          {
+            "left_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "right_source_id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          },
+          {
+            "left_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "right_source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          },
+          {
+            "left_source_id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "right_source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1588,
+          "completion_tokens": 666,
+          "total_tokens": 2254,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 948
+        },
+        "elapsed_ms": 3607.036,
+        "review_depth": "quick",
+        "error": null,
+        "execution": "offline_replay",
+        "semantic_pipeline": {
+          "status": "not_run",
+          "failure_reason": null,
+          "stage_count": 0
+        }
+      },
+      "deep": {
+        "mode": "api",
+        "query": "喀什古地茶馆店内40元外面15元对应什么商品？",
+        "action": "search",
+        "answer": "缺少充分证据确认当前营业或local身份。以下为资料片段，不保证到达时营业与体验。",
+        "decision": {
+          "title": "先看建议",
+          "lead": "现有历史资料无法确认“店内40元、外面15元”对应哪种商品，因此不建议据此认定是茶叶、冰糖或其他具体商品。若你正做消费决策，可先把它视为待核实的按公斤计价对比，不要直接套用到藏红花冰糖茶；后者在资料中是68元一壶，计价单位不同，不能与40元/15元直接对应。到店或购买前，建议直接向店家确认该对比所指商品、计价单位及是否同规格，再比较是否值得买。",
+          "reasons": [
+            {
+              "text": "资料明确写了“具体对应商品待确认”。",
+              "source_ids": [
+                "5c31d9c8-b2e3-545c-827c-e6918be93727"
+              ],
+              "kind": "未知商品归属"
+            }
+          ],
+          "next_steps": [
+            "向店家确认“店内40元/公斤、外面15元/公斤”具体指哪种商品及规格",
+            "确认该商品是否与藏红花冰糖茶或后续购买的茶叶、冰糖有关",
+            "现场核对当前价格和计价单位后再决定是否购买"
+          ],
+          "caveats": [
+            "关键未知是40元/公斤与15元/公斤对比的具体商品未确认；资料为历史整理片段，观察日期未知且未独立核验，历史价格不等于当前价格。68元一壶的藏红花冰糖茶与按公斤对比不是同一计价项。"
+          ],
+          "suggested_time": null,
+          "origin": "证据复核后LLM综合建议，经同服务一致性复核；非独立事实核验",
+          "coverage": {
+            "到访时段": "证据不足或本次未询问",
+            "具体偏好": "证据不足或本次未询问",
+            "预算参考": "证据不足或本次未询问",
+            "当前营业": "证据不足或本次未询问",
+            "冲突信息": "证据不足或本次未询问",
+            "地方认可": "证据不足或本次未询问"
+          },
+          "unknown_groups": [
+            {
+              "text": "具体对应商品待确认",
+              "key": "具体对应商品待确认",
+              "entity": "民间乐师古地茶馆",
+              "references": [
+                {
+                  "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                  "quote": "店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。",
+                  "locator": "02_Travel_Source_Data.md:40"
+                }
+              ]
+            }
+          ],
+          "candidate_names": [
+            "民间乐师古地茶馆"
+          ],
+          "synthesis_source_ids": [
+            "464062c6-ebea-50cb-b49c-910d6493115a"
+          ]
+        },
+        "cards": [
+          {
+            "entity_id": "K005",
+            "city": "喀什",
+            "name": "民间乐师古地茶馆",
+            "reason": "检索到与问题相关的资料整理片段；非实时推荐榜单",
+            "fields": [
+              {
+                "field": "price",
+                "value": "藏红花冰糖茶68元一壶",
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.289266+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:39",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": "藏红花冰糖茶",
+                  "portion": null,
+                  "unit": "一壶",
+                  "amount": "68元",
+                  "observation_date": null,
+                  "time_topic": null,
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。"
+                }
+              },
+              {
+                "field": "visit_time",
+                "value": "个人体验17:30–19:30",
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动",
+                "observed_at": null,
+                "ingested_at": "2026-11-27T08:38:27.289266+00:00",
+                "status": "历史 / 观察日期未知",
+                "verification": "未核验信息：仅核对片段一致性，未实时核验",
+                "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+                "source_type": "personal_observation",
+                "source_url": null,
+                "locator": "02_Travel_Source_Data.md:39",
+                "text_nature": "reconstructed_summary",
+                "claim_type": "source_assertion",
+                "comparison_context": {
+                  "item": null,
+                  "portion": null,
+                  "unit": null,
+                  "amount": null,
+                  "observation_date": null,
+                  "time_topic": "个人到访/体验时段",
+                  "conditions": null,
+                  "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                  "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动"
+                }
+              }
+            ],
+            "unknown": {
+              "current_opening_hours": null,
+              "current_address": null,
+              "current_price": null
+            },
+            "limits": "个人经历不能证明普遍口味、当地居民认可或当前营业情况"
+          }
+        ],
+        "claims": [
+          {
+            "field": "price",
+            "value": "藏红花冰糖茶68元一壶",
+            "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "quote": "藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289266+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": "藏红花冰糖茶",
+              "portion": null,
+              "unit": "一壶",
+              "amount": "68元",
+              "observation_date": null,
+              "time_topic": null,
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。"
+            }
+          },
+          {
+            "field": "visit_time",
+            "value": "个人体验17:30–19:30",
+            "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289266+00:00",
+            "status": "历史 / 观察日期未知",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "personal_observation",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "comparison_context": {
+              "item": null,
+              "portion": null,
+              "unit": null,
+              "amount": null,
+              "observation_date": null,
+              "time_topic": "个人到访/体验时段",
+              "conditions": null,
+              "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+              "quote": "个人体验17:30–19:30，阳台现场乐师表演及互动"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "city": "喀什",
+            "entity": "民间乐师古地茶馆",
+            "raw": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289304+00:00",
+            "status": "trusted",
+            "source_type": "unresolved_comparison",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K005-unclear",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          },
+          {
+            "id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "city": "喀什",
+            "entity": "民间乐师古地茶馆",
+            "raw": "- 来源：破产兄弟石头&大yao；为体验茶馆文化与现场音乐前往。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289243+00:00",
+            "status": "trusted",
+            "source_type": "discovery_reference",
+            "platform": null,
+            "title": null,
+            "author": "破产兄弟石头&大yao",
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:38",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K005-discovery",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          },
+          {
+            "id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "city": "喀什",
+            "entity": "民间乐师古地茶馆",
+            "raw": "- 个人体验17:30–19:30，阳台现场乐师表演及互动；藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。",
+            "kind": "handoff",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289266+00:00",
+            "status": "trusted",
+            "source_type": "personal_observation",
+            "platform": null,
+            "title": null,
+            "author": null,
+            "source_url": null,
+            "published_at": null,
+            "media_ref": null,
+            "locator": "02_Travel_Source_Data.md:39",
+            "text_nature": "reconstructed_summary",
+            "verification_status": "not_independently_verified",
+            "freshness_status": "historical",
+            "import_key": "travel-v1:K005-obs",
+            "document_sha256": "ed4c0288febde8b85f641f6c946a2f5ec5928f98c4fad2c2f9a9ac756625792f"
+          }
+        ],
+        "unknowns": [
+          {
+            "field": "other",
+            "value": "具体对应商品待确认",
+            "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "quote": "店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289304+00:00",
+            "status": "历史 / 观察日期未知 / 未知说明",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "unresolved_comparison",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion",
+            "target_field": "item_identity",
+            "origin": "model_quoted_limitation"
+          }
+        ],
+        "context_notes": [
+          {
+            "field": "price",
+            "value": "店内40元/公斤、外面15元/公斤的对比记录",
+            "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "quote": "店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。",
+            "observed_at": null,
+            "ingested_at": "2026-11-27T08:38:27.289304+00:00",
+            "status": "历史 / 观察日期未知 / 仅供上下文，不填入本店事实字段",
+            "verification": "未核验信息：仅核对片段一致性，未实时核验",
+            "epistemic_status": "事实整理片段，非逐字原始旅行引文",
+            "source_type": "unresolved_comparison",
+            "source_url": null,
+            "locator": "02_Travel_Source_Data.md:40",
+            "text_nature": "reconstructed_summary",
+            "claim_type": "source_assertion"
+          }
+        ],
+        "inferences": [
+          {
+            "text": "现有资料只记录了40元/公斤与15元/公斤的价格对比，未说明对应商品；不能据此认定是茶叶、冰糖或其他商品，需向店家核实。",
+            "source_ids": [
+              "5c31d9c8-b2e3-545c-827c-e6918be93727"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "verification",
+            "references": [
+              {
+                "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+                "locator": "02_Travel_Source_Data.md:40",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          },
+          {
+            "text": "68元一壶的藏红花冰糖茶是另一项按壶计价的历史价格，与40元/公斤、15元/公斤的按公斤对比不是同一计价项，不能直接对应。",
+            "source_ids": [
+              "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "464062c6-ebea-50cb-b49c-910d6493115a"
+            ],
+            "status": "模型推断 / 未核验，不作为事实或自动入库",
+            "citation_check": "只校验引用属于本次可信检索；不代表来源在语义上支持推断",
+            "semantic_review": "pending",
+            "rule_warnings": [],
+            "excluded_from_summary": false,
+            "kind": "association",
+            "references": [
+              {
+                "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+                "locator": "02_Travel_Source_Data.md:40",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              },
+              {
+                "source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+                "quote": "- 个人体验17:30–19:30，阳台现场乐师表演及互动；藏红花冰糖茶68元一壶；后续购买茶叶和冰糖。",
+                "locator": "02_Travel_Source_Data.md:39",
+                "source_url": null,
+                "text_nature": "reconstructed_summary"
+              }
+            ]
+          }
+        ],
+        "rule_advice": [],
+        "evidence_comparisons": [
+          {
+            "entity": "民间乐师古地茶馆",
+            "field": "price",
+            "category": "商品未明，不可直接比较",
+            "reason": "资料明确标注对应商品待确认，且位置/渠道不同；不能据此认定同商品差价或本店茶价。",
+            "left": {
+              "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "field": "price",
+              "value": "店内40元/公斤",
+              "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+              "origin": "unresolved_comparison_excerpt",
+              "comparison_context": {
+                "item": null,
+                "portion": null,
+                "unit": "公斤",
+                "amount": "40元",
+                "observation_date": null,
+                "time_topic": "表演时段",
+                "conditions": "店内",
+                "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。"
+              }
+            },
+            "right": {
+              "source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "field": "price",
+              "value": "外面15元/公斤",
+              "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。",
+              "origin": "unresolved_comparison_excerpt",
+              "comparison_context": {
+                "item": null,
+                "portion": null,
+                "unit": "公斤",
+                "amount": "15元",
+                "observation_date": null,
+                "time_topic": "表演时段",
+                "conditions": "外面",
+                "basis": "仅从本条字段值及引用提取；空值代表未提供，不推定相同条件",
+                "quote": "- 店内40元/公斤、外面15元/公斤的对比记录，具体对应商品待确认。体验时段不等于固定表演时间。"
+              }
+            },
+            "source_relationship": {
+              "left_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "right_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+              "relationship": "同一整理片段拆分",
+              "independence": "未确认独立",
+              "retelling_clue": null,
+              "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+            },
+            "verdict": "未判定事实矛盾或来源真假；不自动选择胜出来源"
+          }
+        ],
+        "source_relationships": [
+          {
+            "left_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "right_source_id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          },
+          {
+            "left_source_id": "5c31d9c8-b2e3-545c-827c-e6918be93727",
+            "right_source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          },
+          {
+            "left_source_id": "5f4418c9-0efd-50d0-aa6b-9b7e7f7d26a2",
+            "right_source_id": "464062c6-ebea-50cb-b49c-910d6493115a",
+            "relationship": "同一交接文档中的不同记录",
+            "independence": "未确认独立",
+            "retelling_clue": null,
+            "explanation": "记录编号、链接或作者不同均不能单独证明独立佐证。"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7936,
+          "completion_tokens": 1177,
+          "total_tokens": 9113
+        },
+        "elapsed_ms": 9228.94,
+        "review_depth": "deep",
+        "error": null,
+        "execution": "offline_replay",
+        "semantic_pipeline": {
+          "status": "complete",
+          "failure_reason": null,
+          "stage_count": 3
+        }
+      },
+      "quick_tokens": 2254,
+      "deep_tokens": 9113,
+      "quick_sec": 3.61,
+      "deep_sec": 9.23
+    }
+  ]
+}

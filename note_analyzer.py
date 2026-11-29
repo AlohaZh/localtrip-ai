@@ -347,3 +347,195 @@ def analyze_note_llm(note_text: str, user_arrival: str = '', caller=None) -> dic
         rule_base['fallback_reason'] = reason
         rule_base['elapsed_ms'] = round((time.perf_counter() - started) * 1000, 3)
         return rule_base
+
+
+SAMPLE_COMPARE_PAIRS = {
+    '川西莲宝叶则 · 冬季种草 vs 实测劝退': {
+        'arrival': '打算 12 月冬季去川西莲宝叶则',
+        'label_a': '笔记 A（夏秋种草帖）',
+        'note_a': (
+            '川西莲宝叶则真的超震撼很推荐，7 月夏天去草甸和湖水像魔戒中土世界，晴天拍照绝美！'
+            '门票 120 元，建议上午 9:00 前进景区光线最好，海拔较高提前准备氧气瓶。'
+        ),
+        'label_b': '笔记 B（冬季实测劝退帖）',
+        'note_b': (
+            '冬天的莲宝叶则真的不推荐，12 月去景区内所有的湖水都已冻住了，但并没有蓝冰。'
+            '虽然景区现在实行淡季 ¥120 买一赠一，但我仍然劝退，而且大雪天山路暗冰容易封路，建议提前查官方路况准备 Plan B。'
+        ),
+    },
+    '广州老字号晚市 · 推荐种草 vs 排队避坑': {
+        'arrival': '打算 17:30 到店吃晚饭',
+        'label_a': '笔记 A（推荐探店帖）',
+        'note_a': (
+            '广州同乐居菜馆主打老广本帮菜，不走网红风很推荐！白切鸡和凉拌鱼皮出品很稳，'
+            '晚上 17:00 正式开门营业，招牌炸肠必点。'
+        ),
+        'label_b': '笔记 B（实测排队避坑帖）',
+        'note_b': (
+            '上次 17:20 到同乐居就已经排队 1 小时，而且招牌炸肠直接卖完了。'
+            '服务员态度偏急，如果赶时间不想等位，建议 17:00 刚开门直接去打包带走。'
+        ),
+    },
+}
+
+POSITIVE_RE = re.compile(r'(很推荐|强烈推荐|超推荐|必点|必吃|必去|值得去|绝美|超震撼|好评|出品很?稳|冲)')
+NEGATIVE_RE = re.compile(r'(不推荐|劝退|不建议|踩雷|避雷|白跑|卖完了|售罄|冻住了|未营业|没开|慎点)')
+SEASON_PERIOD_RE = re.compile(
+    r'(春天|春季|夏天|夏季|秋天|秋季|冬天|冬季|淡季|旺季|白天|夜间|晚上|晚市|夜市|早市|早晨|上午|中午|下午|大清早|'
+    r'(?:1[0-2]|[1-9])\s*月)'
+)
+
+
+def format_checklist_markdown(
+    checklist: list,
+    checked_flags: list | None = None,
+    title: str = 'LocalTrip AI 出发前待核实清单',
+) -> str:
+    """Format checklist items into copyable Markdown checkboxes for phone notes."""
+    lines = [f'### {title}']
+    flags = checked_flags or [False] * len(checklist)
+    for idx, item in enumerate(checklist):
+        done = bool(flags[idx]) if idx < len(flags) else False
+        mark = 'x' if done else ' '
+        lines.append(f'- [{mark}] {item}')
+    return '\n'.join(lines)
+
+
+def _extract_attitude_quotes(clauses: list, pattern: re.Pattern) -> list:
+    return [c for c in clauses if pattern.search(c) and len(CJK_RE.findall(c)) >= 2]
+
+
+def _extract_numeric_price_tokens(text: str) -> list:
+    matches = [m.strip() for m in PRICE_RE.findall(text) if m.strip()]
+    return list(dict.fromkeys(m for m in matches if NUM_RE.search(m) or any(k in m for k in ('买一赠一', '买一送一', '半价', '免费'))))
+
+
+def _extract_time_period_tokens(text: str) -> list:
+    times = re.findall(r'\d{1,2}[:：]\d{2}', text)
+    periods = SEASON_PERIOD_RE.findall(text)
+    return list(dict.fromkeys(times + [re.sub(r'\s+', '', p) for p in periods]))
+
+
+def compare_two_notes(
+    note_a: str,
+    note_b: str,
+    label_a: str = '笔记 A',
+    label_b: str = '笔记 B',
+    user_arrival: str = '',
+) -> dict:
+    """Conservatively cross-compare two travel notes/comments without guessing truth.
+
+    Pure zero-API deterministic analysis; never writes to SQLite.
+    """
+    started = time.perf_counter()
+    text_a = (note_a or '').strip()
+    text_b = (note_b or '').strip()
+    if not text_a or not text_b:
+        raise ValueError('请同时粘贴两篇笔记或评论内容，再进行交叉比对。')
+    if len(text_a) > 6000 or len(text_b) > 6000:
+        raise ValueError('单篇笔记内容最多 6000 字。')
+
+    res_a = analyze_note_rules(text_a, user_arrival)
+    res_b = analyze_note_rules(text_b, user_arrival)
+    clauses_a = split_clauses(text_a)
+    clauses_b = split_clauses(text_b)
+
+    tensions = []
+    extra_checks = []
+
+    # 1. Attitude / recommendation vs dissuasion divergence
+    pos_a = _extract_attitude_quotes(clauses_a, POSITIVE_RE)
+    neg_a = _extract_attitude_quotes(clauses_a, NEGATIVE_RE)
+    pos_b = _extract_attitude_quotes(clauses_b, POSITIVE_RE)
+    neg_b = _extract_attitude_quotes(clauses_b, NEGATIVE_RE)
+    if (pos_a and neg_b) or (neg_a and pos_b):
+        tensions.append({
+            'dimension': '推荐倾向存在分歧',
+            'summary': '两篇笔记对体验的评价方向相反（种草推荐 vs 避坑/劝退），需先核对双方的到访季节、时段和个人预期，不要只看单篇下结论。',
+            'left_quotes': (pos_a if pos_a and neg_b else neg_a)[:2],
+            'right_quotes': (neg_b if pos_a and neg_b else pos_b)[:2],
+        })
+        extra_checks.append('核对两篇笔记的发布日期与到访季节/时段：双方体验分歧很可能来自季节、天气或排队时段不同。')
+
+    # 2. Price & promo comparison
+    prices_a = _extract_numeric_price_tokens(text_a)
+    prices_b = _extract_numeric_price_tokens(text_b)
+    if prices_a and prices_b:
+        if set(prices_a) != set(prices_b):
+            tensions.append({
+                'dimension': '价格或优惠口径不同',
+                'summary': (
+                    f'{label_a}提到 {"、".join(prices_a[:4])}，{label_b}提到 {"、".join(prices_b[:4])}；'
+                    '可能存在淡旺季、大小份、优惠活动或涨价差异，不可直接判定谁对谁错。'
+                ),
+                'left_quotes': [x['quote'] for x in res_a['price_items'][:2]],
+                'right_quotes': [x['quote'] for x in res_b['price_items'][:2]],
+            })
+            extra_checks.append('出发前核实当前有效售价、份量口径及淡旺季优惠是否仍适用（两篇笔记价格/优惠线索不同）。')
+    elif prices_a or prices_b:
+        side = label_a if prices_a else label_b
+        shown = prices_a if prices_a else prices_b
+        tensions.append({
+            'dimension': '价格线索仅单篇提及',
+            'summary': f'仅{side}提到价格/优惠线索（{"、".join(shown[:4])}），另一篇未提及，建议出发前核实最新现价。',
+            'left_quotes': [x['quote'] for x in res_a['price_items'][:2]],
+            'right_quotes': [x['quote'] for x in res_b['price_items'][:2]],
+        })
+
+    # 3. Timing / season / operating window comparison
+    tp_a = _extract_time_period_tokens(text_a)
+    tp_b = _extract_time_period_tokens(text_b)
+    if tp_a and tp_b and set(tp_a) != set(tp_b):
+        tensions.append({
+            'dimension': '到访时段或季节条件不同',
+            'summary': (
+                f'{label_a}涉及 {"、".join(tp_a[:4])}，{label_b}涉及 {"、".join(tp_b[:4])}；'
+                '到访时段与季节会直接改变排队、售罄或景观体验，请按你的实际出行时间对齐参考。'
+            ),
+            'left_quotes': [x['quote'] for x in res_a['timing_items'][:2]],
+            'right_quotes': [x['quote'] for x in res_b['timing_items'][:2]],
+        })
+        extra_checks.append('按你的计划到访日期与具体时间，二次确认当日营业状态、排队/售罄节点或季节实景。')
+
+    # 4. Complementary hidden constraints / Plan B
+    cons_a = [x['quote'] for x in res_a['constraint_items']]
+    cons_b = [x['quote'] for x in res_b['constraint_items']]
+    if bool(cons_a) != bool(cons_b) or (cons_a and cons_b and set(cons_a) != set(cons_b)):
+        tensions.append({
+            'dimension': '避坑与硬约束信息互补',
+            'summary': '两篇笔记提醒的风险点并不完全重合（如排队、封路、高反、售罄或服务细节），建议合并参考以免漏掉隐藏约束。',
+            'left_quotes': cons_a[:2],
+            'right_quotes': cons_b[:2],
+        })
+
+    merged_advisory = list(dict.fromkeys(
+        res_a.get('arrival_advisory', []) + res_b.get('arrival_advisory', [])
+    ))
+    merged_checklist = list(dict.fromkeys(
+        extra_checks + res_a.get('checklist', []) + res_b.get('checklist', [])
+    ))
+    if tensions:
+        lead = (
+            f'已完成「{label_a}」与「{label_b}」的交叉比对：共发现 {len(tensions)} 处差异或互补风险点。'
+            '系统不替你武断判定谁对谁错，而是把双方原话并排呈现，并已生成合并后的出发前核实清单。'
+        )
+    else:
+        lead = (
+            f'已完成「{label_a}」与「{label_b}」的交叉比对：两篇笔记未检测到明显的评价/价格/时段关键词冲突，'
+            '但二者均为历史个人经历，仍建议按下方合并清单在出发前二次核实。'
+        )
+    elapsed_ms = round((time.perf_counter() - started) * 1000, 3)
+    return {
+        'mode': 'compare_rule',
+        'execution': 'rule_only',
+        'label_a': label_a,
+        'label_b': label_b,
+        'lead': lead,
+        'tensions': tensions,
+        'arrival_advisory': merged_advisory,
+        'left': res_a,
+        'right': res_b,
+        'checklist': merged_checklist,
+        'elapsed_ms': elapsed_ms,
+        'persisted_to_db': False,
+    }
