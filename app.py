@@ -67,6 +67,8 @@ with tab:
             if clarify:
                 clarify_notice=clarify
                 st.info(clarify)
+            elif mode=='api' and PUBLIC_DEMO and not api_configured():
+                st.info('公网免费体验版已开启「规则检索 + 中文截图 OCR」，未配置云端付费 API；如需体验完整大模型深度复核，请切换为「规则演示（不调用模型）」或按 GitHub README 在本地配置 API Key 运行。')
             elif mode=='api' and PUBLIC_DEMO and not consume_public_quota(st.session_state, 1):
                 st.warning('本次公开体验 AI 额度已用完，请切换为「规则演示（不调用模型）」继续体验。')
             else:
@@ -153,6 +155,9 @@ with note_tab:
         if st.button('开始防白跑解析', type='primary', key='note-analyze-btn'):
             if not (note_text or '').strip() or len(note_text) > 6000:
                 st.error('请粘贴 1–6000 字的旅行笔记或攻略内容。')
+            elif note_mode == 'api' and PUBLIC_DEMO and not api_configured():
+                st.info('公网免费体验版未配置云端付费 API，本次已自动使用「本地规则快速拆解（0 API）」生成结果（本地部署配置 Key 后可启用大模型深度解析）。')
+                st.session_state['note_result'] = analyze_note_rules(note_text, user_arrival)
             elif note_mode == 'api' and PUBLIC_DEMO and not consume_public_quota(st.session_state, 1):
                 st.warning('本次公开体验 AI 额度已用完，请切换为「本地规则快速拆解（0 API）」继续体验。')
             else:
@@ -199,7 +204,10 @@ with note_tab:
                         'engines': ocr_out['engines'],
                         'warnings': ocr_out.get('warnings', []),
                     }
-                    if note_mode == 'api' and PUBLIC_DEMO and not consume_public_quota(st.session_state, 1):
+                    if note_mode == 'api' and PUBLIC_DEMO and not api_configured():
+                        st.session_state['note_result'] = analyze_note_rules(extracted, user_arrival)
+                        st.session_state['note_result']['fallback_reason'] = '公网免费体验版未配置云端付费 API，本次已自动使用本地规则拆解识别出的截图文字。'
+                    elif note_mode == 'api' and PUBLIC_DEMO and not consume_public_quota(st.session_state, 1):
                         st.session_state['note_result'] = analyze_note_rules(extracted, user_arrival)
                         st.session_state['note_result']['fallback_reason'] = '本次公开体验 AI 额度已用完，已自动使用本地规则拆解识别出的截图文字。'
                     elif note_mode == 'api':
