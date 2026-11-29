@@ -110,20 +110,14 @@ with tab:
                 st.download_button('下载本次完整结果',json.dumps(result,ensure_ascii=False,indent=2),'localtrip-result.json')
 with note_tab:
     st.subheader('粘贴笔记或上传攻略截图，一键生成「防白跑」决策卡')
-    st.caption('不限城市，支持直接粘贴小红书正文/评论，或上传攻略截图自动识字；仅在本次会话内存中分析，绝不写入系统知识库。')
-    sample_names = ['自定义粘贴'] + list(SAMPLE_NOTES.keys())
-    chosen_sample = st.selectbox('快速加载真实示例（或选“自定义粘贴”）', sample_names, key='note-sample-select')
-    prev_sample = st.session_state.get('_loaded_note_sample', '自定义粘贴')
-    if chosen_sample != prev_sample:
-        if chosen_sample == '自定义粘贴':
-            st.session_state['note-input-text'] = ''
-            st.session_state['note-arrival-text'] = ''
-        else:
-            st.session_state['note-input-text'] = SAMPLE_NOTES[chosen_sample]['note']
-            st.session_state['note-arrival-text'] = SAMPLE_NOTES[chosen_sample]['arrival']
-        st.session_state.pop('note_result', None)
-        st.session_state.pop('note_ocr_meta', None)
-        st.session_state['_loaded_note_sample'] = chosen_sample
+    st.caption('不限城市，支持粘贴小红书正文/评论，或上传攻略截图自动识字；仅在本次会话内存中分析，绝不写入系统知识库。')
+    input_source = st.radio(
+        '选择输入方式',
+        ['paste', 'image'],
+        horizontal=True,
+        key='note-input-source',
+        format_func=lambda x: '📝 粘贴笔记正文 / 评论' if x == 'paste' else '📷 上传攻略截图（自动识字）',
+    )
     note_mode = st.radio(
         '解析方式',
         ['rule', 'api'],
@@ -131,78 +125,112 @@ with note_tab:
         key='note-mode',
         format_func=lambda x: '本地规则快速拆解（0 API，即时出结果）' if x == 'rule' else 'AI 深度解析（原文连续子串 + 数字白名单强校验）',
     )
+    if input_source == 'paste':
+        sample_names = ['自定义粘贴'] + list(SAMPLE_NOTES.keys())
+        chosen_sample = st.selectbox('快速加载真实示例（或选“自定义粘贴”）', sample_names, key='note-sample-select')
+        prev_sample = st.session_state.get('_loaded_note_sample', '自定义粘贴')
+        if chosen_sample != prev_sample:
+            if chosen_sample == '自定义粘贴':
+                st.session_state['note-input-text'] = ''
+                st.session_state['note-arrival-text'] = ''
+            else:
+                st.session_state['note-input-text'] = SAMPLE_NOTES[chosen_sample]['note']
+                st.session_state['note-arrival-text'] = SAMPLE_NOTES[chosen_sample]['arrival']
+            st.session_state.pop('note_result', None)
+            st.session_state.pop('note_ocr_meta', None)
+            st.session_state['_loaded_note_sample'] = chosen_sample
     user_arrival = st.text_input(
         '你的计划到达时间 / 出行场景（可选，例如：17:30 到店 / 12 月冬季去川西 / 白天逛市集）',
         key='note-arrival-text',
     )
-    uploaded_imgs = st.file_uploader(
-        f'📷 上传小红书 / 攻略截图自动识字（可选，支持 PNG / JPG / WEBP，最多 {MAX_IMAGES} 张，单张 ≤ 5MB）',
-        type=['png', 'jpg', 'jpeg', 'webp'],
-        accept_multiple_files=True,
-        key='note-img-uploader',
-    )
-    if uploaded_imgs:
-        if len(uploaded_imgs) > MAX_IMAGES:
-            st.warning(f'单次最多识别 {MAX_IMAGES} 张截图，已仅展示前 {MAX_IMAGES} 张。')
-            uploaded_imgs = uploaded_imgs[:MAX_IMAGES]
-        thumb_cols = st.columns(len(uploaded_imgs))
-        for col, f in zip(thumb_cols, uploaded_imgs):
-            with col:
-                st.image(f, caption=f.name, width=220)
-        if st.button('🔍 识别截图文字并直接防白跑解析', type='primary', key='note-ocr-btn'):
-            use_vision = bool(vision_config())
-            if use_vision and PUBLIC_DEMO and not consume_public_quota(st.session_state, 1):
-                use_vision = False
-                st.info('公开体验视觉 AI 额度已用完，本次自动使用免费本地中文 OCR 识字。')
-            with st.spinner('正在识别截图中的文字并拆解防白跑要素'):
-                try:
-                    ocr_out = extract_text_from_images(
-                        [(f.name, f.getvalue()) for f in uploaded_imgs],
-                        prefer_vision=use_vision,
-                    )
-                except ValueError as exc:
-                    ocr_out = {'ok': False, 'error': str(exc), 'text': '', 'engines': [], 'warnings': []}
-            if not ocr_out['ok']:
-                st.error(ocr_out.get('error') or '未能从截图中识别出文字，请换清晰截图或直接复制正文粘贴。')
+    if input_source == 'paste':
+        note_text = st.text_area(
+            '请复制笔记正文/评论文字粘贴到此处（暂不支持直接解析链接）',
+            height=160,
+            key='note-input-text',
+            placeholder='可直接复制小红书正文或评论粘贴到此处，如：17:00 开门、冬季易封路、淡季票价等……',
+        )
+        if st.button('开始防白跑解析', type='primary', key='note-analyze-btn'):
+            if not (note_text or '').strip() or len(note_text) > 6000:
+                st.error('请粘贴 1–6000 字的旅行笔记或攻略内容。')
+            elif note_mode == 'api' and PUBLIC_DEMO and not consume_public_quota(st.session_state, 1):
+                st.warning('本次公开体验 AI 额度已用完，请切换为「本地规则快速拆解（0 API）」继续体验。')
             else:
-                extracted = ocr_out['text'][:6000]
-                st.session_state['note-input-text'] = extracted
-                st.session_state['note_ocr_meta'] = {
-                    'image_count': ocr_out['image_count'],
-                    'engines': ocr_out['engines'],
-                    'warnings': ocr_out.get('warnings', []),
-                }
-                if note_mode == 'api' and PUBLIC_DEMO and not consume_public_quota(st.session_state, 1):
-                    st.session_state['note_result'] = analyze_note_rules(extracted, user_arrival)
-                    st.session_state['note_result']['fallback_reason'] = '本次公开体验 AI 额度已用完，已自动使用本地规则拆解识别出的截图文字。'
-                elif note_mode == 'api':
-                    st.session_state['note_result'] = analyze_note_llm(extracted, user_arrival)
+                with st.spinner('正在拆解到达时段、避坑约束与核实清单'):
+                    if note_mode == 'api':
+                        st.session_state['note_result'] = analyze_note_llm(note_text, user_arrival)
+                    else:
+                        st.session_state['note_result'] = analyze_note_rules(note_text, user_arrival)
+    else:
+        uploaded_imgs = st.file_uploader(
+            f'上传小红书 / 攻略截图（支持 PNG / JPG / WEBP，最多 {MAX_IMAGES} 张，单张 ≤ 5MB）',
+            type=['png', 'jpg', 'jpeg', 'webp'],
+            accept_multiple_files=True,
+            key='note-img-uploader',
+        )
+        if uploaded_imgs:
+            if len(uploaded_imgs) > MAX_IMAGES:
+                st.warning(f'单次最多识别 {MAX_IMAGES} 张截图，已仅展示前 {MAX_IMAGES} 张。')
+                uploaded_imgs = uploaded_imgs[:MAX_IMAGES]
+            thumb_cols = st.columns(len(uploaded_imgs))
+            for col, f in zip(thumb_cols, uploaded_imgs):
+                with col:
+                    st.image(f, caption=f.name, width=220)
+            if st.button('🔍 识别截图文字并直接防白跑解析', type='primary', key='note-ocr-btn'):
+                use_vision = bool(vision_config())
+                if use_vision and PUBLIC_DEMO and not consume_public_quota(st.session_state, 1):
+                    use_vision = False
+                    st.info('公开体验视觉 AI 额度已用完，本次自动使用免费本地中文 OCR 识字。')
+                with st.spinner('正在识别截图中的文字并拆解防白跑要素'):
+                    try:
+                        ocr_out = extract_text_from_images(
+                            [(f.name, f.getvalue()) for f in uploaded_imgs],
+                            prefer_vision=use_vision,
+                        )
+                    except ValueError as exc:
+                        ocr_out = {'ok': False, 'error': str(exc), 'text': '', 'engines': [], 'warnings': []}
+                if not ocr_out['ok']:
+                    st.error(ocr_out.get('error') or '未能从截图中识别出文字，请换清晰截图或切换为「粘贴笔记正文」。')
                 else:
-                    st.session_state['note_result'] = analyze_note_rules(extracted, user_arrival)
-                st.rerun()
-    if st.session_state.get('note_ocr_meta'):
-        meta = st.session_state['note_ocr_meta']
-        eng = ' / '.join(meta.get('engines') or ['ocr'])
-        st.caption(f"📷 已从 {meta.get('image_count', 1)} 张截图识别文字（引擎：{eng}，未保存图片）。OCR 可能存在个别错漏，可在下方微调后重新解析。")
-        for w in meta.get('warnings', []):
-            st.warning(w)
-    note_text = st.text_area(
-        '请复制笔记正文/评论文字粘贴到此处（暂不支持直接解析链接）',
-        height=160,
-        key='note-input-text',
-        placeholder='可直接复制小红书正文或评论粘贴到此处，也可在上方上传攻略截图自动识别文字填入……',
-    )
-    if st.button('开始防白跑解析', type='primary', key='note-analyze-btn'):
-        if not (note_text or '').strip() or len(note_text) > 6000:
-            st.error('请粘贴 1–6000 字的旅行笔记或攻略内容。')
-        elif note_mode == 'api' and PUBLIC_DEMO and not consume_public_quota(st.session_state, 1):
-            st.warning('本次公开体验 AI 额度已用完，请切换为「本地规则快速拆解（0 API）」继续体验。')
-        else:
-            with st.spinner('正在拆解到达时段、避坑约束与核实清单'):
-                if note_mode == 'api':
-                    st.session_state['note_result'] = analyze_note_llm(note_text, user_arrival)
-                else:
-                    st.session_state['note_result'] = analyze_note_rules(note_text, user_arrival)
+                    extracted = ocr_out['text'][:6000]
+                    st.session_state['note-ocr-text'] = extracted
+                    st.session_state['note_ocr_meta'] = {
+                        'image_count': ocr_out['image_count'],
+                        'engines': ocr_out['engines'],
+                        'warnings': ocr_out.get('warnings', []),
+                    }
+                    if note_mode == 'api' and PUBLIC_DEMO and not consume_public_quota(st.session_state, 1):
+                        st.session_state['note_result'] = analyze_note_rules(extracted, user_arrival)
+                        st.session_state['note_result']['fallback_reason'] = '本次公开体验 AI 额度已用完，已自动使用本地规则拆解识别出的截图文字。'
+                    elif note_mode == 'api':
+                        st.session_state['note_result'] = analyze_note_llm(extracted, user_arrival)
+                    else:
+                        st.session_state['note_result'] = analyze_note_rules(extracted, user_arrival)
+                    st.rerun()
+        if st.session_state.get('note_ocr_meta'):
+            meta = st.session_state['note_ocr_meta']
+            eng = ' / '.join(meta.get('engines') or ['ocr'])
+            st.caption(f"📷 已从 {meta.get('image_count', 1)} 张截图识别文字（引擎：{eng}，已自动过滤手机顶部状态栏，未保存图片）。")
+            for w in meta.get('warnings', []):
+                st.warning(w)
+            with st.expander('📝 查看 / 微调识别出的截图文字（如有 OCR 错字可修改后重算）', expanded=False):
+                edited_ocr = st.text_area(
+                    '识别出的文字（可编辑）',
+                    height=140,
+                    key='note-ocr-text',
+                )
+                if st.button('按修改后的文字重新解析', key='note-reanalyze-ocr-btn'):
+                    if not (edited_ocr or '').strip():
+                        st.error('文字内容不能为空。')
+                    elif note_mode == 'api' and PUBLIC_DEMO and not consume_public_quota(st.session_state, 1):
+                        st.warning('本次公开体验 AI 额度已用完，请切换为「本地规则快速拆解（0 API）」。')
+                    else:
+                        st.session_state['note_result'] = (
+                            analyze_note_llm(edited_ocr, user_arrival)
+                            if note_mode == 'api'
+                            else analyze_note_rules(edited_ocr, user_arrival)
+                        )
+                        st.rerun()
     if 'note_result' in st.session_state:
         nr = st.session_state['note_result']
         if nr.get('fallback_reason'):

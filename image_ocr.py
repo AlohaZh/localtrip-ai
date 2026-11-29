@@ -11,6 +11,7 @@ import base64
 import io
 import json
 import os
+import re
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -19,6 +20,30 @@ from PIL import Image, ImageOps
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 MAX_IMAGES = 3
 ALLOWED_FORMATS = ('PNG', 'JPEG', 'WEBP')
+
+STATUS_BAR_TIME_RE = re.compile(r'^\s*\d{1,2}[:：]\d{2}\b')
+CJK_RE = re.compile(r'[\u4e00-\u9fff]')
+
+
+def clean_ocr_text(raw_text: str) -> str:
+    """Remove mobile phone status-bar/nav-bar OCR noise while keeping real travel content."""
+    lines = [' '.join(line.split()) for line in (raw_text or '').splitlines()]
+    lines = [line for line in lines if line]
+    cleaned = []
+    for idx, line in enumerate(lines):
+        cjk_count = len(CJK_RE.findall(line))
+        # Drop mobile status bar lines in first 3 lines (e.g., "16:34 \ HC 75)", "12:05 5G 80%")
+        if idx < 3 and STATUS_BAR_TIME_RE.search(line) and cjk_count <= 1:
+            continue
+        # Drop Xiaohongshu / phone top back-arrow / icon garble lines in first 3 lines
+        if idx < 3 and line.startswith(('<', 'く', '‹', '←')) and cjk_count <= 4:
+            continue
+        if idx < 3 and cjk_count == 0 and len(line) <= 18 and not re.search(r'[¥￥]\s*\d+|\d+\s*(?:元|卢布)', line):
+            continue
+        # Fix common Tesseract misread of RMB symbol "¥120" -> "Y#120"
+        line = re.sub(r'(?<![A-Za-z])Y#\s*(\d+)', r'¥\1', line)
+        cleaned.append(line)
+    return '\n'.join(cleaned)
 
 
 def vision_config() -> dict:
@@ -143,9 +168,7 @@ def _run_tesseract(im: Image.Image) -> tuple:
     except Exception:
         txt = pytesseract.image_to_string(pre, lang='eng')
         warnings.append('中文语言包加载失败，已回退至英文/数字识别。')
-    # Clean excessive spacing between CJK characters introduced by Tesseract
-    lines = [' '.join(line.split()) for line in txt.splitlines()]
-    cleaned = '\n'.join(line for line in lines if line)
+    cleaned = clean_ocr_text(txt)
     return cleaned, warnings
 
 

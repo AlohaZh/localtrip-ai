@@ -40,21 +40,24 @@ SAMPLE_NOTES = {
 
 TIMING_RE = re.compile(
     r'(\d{1,2}[:：]\d{2}|开门|关门|营业|打烊|早市|晚市|夜市|白天|夜间|傍晚|晚上|大清早|早晨|第一炉|第一批|'
-    r'刚出炉|售罄|卖完|抢票|放票|预约|提前\s*\d+\s*天|分时段|场次|几点|末班)'
+    r'刚出炉|售罄|卖完|抢票|放票|预约|提前\s*\d+\s*天|分时段|场次|几点|末班|淡季|旺季|冬天|冬季|闭园|停运)'
 )
 CONSTRAINT_RE = re.compile(
     r'(排队|等位|排号|封路|暗冰|暴雪|大风|天气|高反|边防证|护照|现金|卢布|禁拍|单向安检|'
-    r'行李|趁热|分开吃|慎点|避雷|避坑|极烫|散热|收费|没信号|无信号|服务员|态度)'
+    r'行李|趁热|分开吃|慎点|避雷|避坑|极烫|散热|收费|没信号|无信号|服务员|态度|'
+    r'不推荐|劝退|不建议|踩雷|冻住|结冰|枯水|维修|闭园|停运|限流|海拔|缺氧)'
 )
 PRICE_RE = re.compile(
     r'(\d+(?:\.\d+)?\s*(?:元|块|人民币|卢布|日元|美元|港币)(?:/[^\s，。,；;]+)?|'
-    r'小份\s*\d+|大份\s*\d+|人均\s*\d+|免费|收费|门票\s*\d+)'
+    r'[¥￥]\s*\d+(?:\.\d+)?|Y#\s*\d+(?:\.\d+)?|买一赠一|买一送一|半价|'
+    r'小份\s*\d+|大份\s*\d+|人均\s*\d+|免费|收费|门票\s*\d+|观光车\s*\d+|摆渡车\s*\d+)'
 )
 PLAN_B_RE = re.compile(
     r'(Plan\s*B|备选|替代|改去|秒切|如果没|如果封路|若遇|不想等位|打包带走|干等|分流)'
 )
 ADDRESS_RE = re.compile(r'(路|街|巷|路口|广场|门口|站|号口|古城|西区|东区|北岸|南岸|码头|机场)')
 NUM_RE = re.compile(r'\d+(?:\.\d+)?')
+CJK_RE = re.compile(r'[\u4e00-\u9fff]')
 
 
 def split_clauses(text: str) -> list:
@@ -115,8 +118,13 @@ def _arrival_advisory(note_text: str, user_arrival: str, timing_items: list) -> 
         notes.append('笔记强调需大清早赶第一炉/第一批，若在上午较晚时段到达，可能错过最佳出炉口感或需二次确认出炉批次。')
     if not notes and any(k in ua for k in ('晚到', '晚上', '21:', '22:', '23:')) and any(k in note_text for k in ('晚到', '售罄', '卖完', '只剩')):
         notes.append('笔记提及晚到可能售罄或仅剩部分菜品，建议出发前确认余量与打烊时间。')
-    if re.search(r'(冬|雪|11\s*月|12\s*月|1\s*月|2\s*月)', ua) and any(k in note_text for k in ('封路', '暗冰', '暴雪', '下雪')):
-        notes.append('笔记提及冬季存在封路/暗冰等天气变量，务必出发前实时查路况并保留 Plan B。')
+    if re.search(r'(冬|雪|11\s*月|12\s*月|1\s*月|2\s*月)', ua):
+        if any(k in note_text for k in ('封路', '暗冰', '暴雪', '下雪')):
+            notes.append('笔记提及冬季存在封路/暗冰等天气变量，务必出发前实时查路况并保留 Plan B。')
+        if any(k in note_text for k in ('不推荐', '劝退', '不建议', '冻住', '结冰', '闭园')):
+            notes.append('笔记明确提示冬季体验受限或不推荐（如湖面冻住/淡季景观变化等），建议出发前核实最新实景与路况再决定是否前往。')
+        if '封路' in ua and '封路' not in note_text:
+            notes.append('你重点关心冬季是否封路，但当前这篇笔记未明确提及实时封路信息，出发前务必查官方景区公告或最新路况。')
 
     if not notes:
         notes.append(f'已结合你的计划「{ua}」核对笔记线索：笔记未给出能直接保证该时段体验的实时依据，出发前请二次核实营业与余量。')
@@ -168,6 +176,9 @@ def analyze_note_rules(note_text: str, user_arrival: str = '') -> dict:
     clauses = split_clauses(text)
     timing_items, constraint_items, price_items, plan_b_items = [], [], [], []
     for clause in clauses:
+        # Skip short non-Chinese OCR status-bar noise like "16:34 \ HC 75)"
+        if len(CJK_RE.findall(clause)) < 2:
+            continue
         if TIMING_RE.search(clause):
             timing_items.append({'label': clause, 'quote': clause})
         if CONSTRAINT_RE.search(clause):
