@@ -115,7 +115,7 @@ def _arrival_advisory(note_text: str, user_arrival: str, timing_items: list) -> 
         notes.append('笔记强调需大清早赶第一炉/第一批，若在上午较晚时段到达，可能错过最佳出炉口感或需二次确认出炉批次。')
     if not notes and any(k in ua for k in ('晚到', '晚上', '21:', '22:', '23:')) and any(k in note_text for k in ('晚到', '售罄', '卖完', '只剩')):
         notes.append('笔记提及晚到可能售罄或仅剩部分菜品，建议出发前确认余量与打烊时间。')
-    if any(k in ua for k in ('冬', '1月', '12月', '11月', '雪')) and any(k in note_text for k in ('封路', '暗冰', '暴雪')):
+    if re.search(r'(冬|雪|11\s*月|12\s*月|1\s*月|2\s*月)', ua) and any(k in note_text for k in ('封路', '暗冰', '暴雪', '下雪')):
         notes.append('笔记提及冬季存在封路/暗冰等天气变量，务必出发前实时查路况并保留 Plan B。')
 
     if not notes:

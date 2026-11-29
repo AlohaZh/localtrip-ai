@@ -43,6 +43,10 @@ LOCALTRIP_MODE = "demo"
 LLM_API_KEY = "你的真实API密钥"
 LLM_MODEL = "deepseek-flash"
 LLM_BASE_URL = "https://api.deepseek.com/v1"
+# 可选：若想对花体字/复杂小红书截图启用更高精度的多模态视觉识图（如智谱 glm-4v-flash / 通义 qwen-vl-plus / Gemini），可额外配置以下三行；不配也会自动通过 packages.txt 启用免费中文 Tesseract OCR
+# VISION_API_KEY = "你的视觉模型密钥"
+# VISION_MODEL = "glm-4v-flash"
+# VISION_BASE_URL = "https://open.bigmodel.cn/api/paas/v4"
 ```
 4. 点击 **Deploy!**，等待约 1–2 分钟即可获得公开访问链接。
 

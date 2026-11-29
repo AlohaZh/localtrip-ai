@@ -10,6 +10,7 @@ if 'semantic' not in inspect.signature(_core.run).parameters:
     importlib.invalidate_caches()
     importlib.reload(_core)
 from core import connect, baseline, ingest, run, knowledge, start_task, submit_task
+from image_ocr import MAX_IMAGES, extract_text_from_images, vision_config
 from note_analyzer import SAMPLE_NOTES, analyze_note_rules, analyze_note_llm
 from phase2_logic import structured_search
 from public_config import (
@@ -42,9 +43,9 @@ if not PUBLIC_DEMO and st.sidebar.checkbox('进入独立评分工作台'):
     db.close()
     st.stop()
 st.title('🧭 LocalTrip AI')
-st.caption('种草之后，帮你判断去哪、何时去、以及出发前需要确认什么。支持广州/喀什历史体验库与任意旅行笔记实时防白跑解析。')
+st.caption('种草之后，帮你判断去哪、何时去、以及出发前需要确认什么。支持广州/喀什历史体验库与任意旅行笔记/截图实时防白跑解析。')
 tab, note_tab, search, intake, tasks, manual, favorites = st.tabs(
-    ['自然语言咨询','粘贴笔记解析','传统数据库搜索','隔离区与知识库','用户任务测试','人工阅读资料','我的收藏']
+    ['自然语言咨询','笔记/截图解析','传统数据库搜索','隔离区与知识库','用户任务测试','人工阅读资料','我的收藏']
 )
 with tab:
     mode = st.radio('运行模式',['demo','api'],index=1 if os.getenv('LOCALTRIP_MODE')=='api' else 0,
@@ -108,8 +109,8 @@ with tab:
                 st.caption('完整记录可能包含你的提问、引用资料和技术字段，请按需保存。')
                 st.download_button('下载本次完整结果',json.dumps(result,ensure_ascii=False,indent=2),'localtrip-result.json')
 with note_tab:
-    st.subheader('粘贴任意旅行笔记 / 攻略，一键生成「防白跑」决策卡')
-    st.caption('不限城市，支持小红书笔记、评论区或行程攻略片段；仅在本次会话内存中分析，绝不写入系统知识库。')
+    st.subheader('粘贴笔记或上传攻略截图，一键生成「防白跑」决策卡')
+    st.caption('不限城市，支持直接粘贴小红书正文/评论，或上传攻略截图自动识字；仅在本次会话内存中分析，绝不写入系统知识库。')
     sample_names = ['自定义粘贴'] + list(SAMPLE_NOTES.keys())
     chosen_sample = st.selectbox('快速加载真实示例（或选“自定义粘贴”）', sample_names, key='note-sample-select')
     prev_sample = st.session_state.get('_loaded_note_sample', '自定义粘贴')
@@ -121,6 +122,7 @@ with note_tab:
             st.session_state['note-input-text'] = SAMPLE_NOTES[chosen_sample]['note']
             st.session_state['note-arrival-text'] = SAMPLE_NOTES[chosen_sample]['arrival']
         st.session_state.pop('note_result', None)
+        st.session_state.pop('note_ocr_meta', None)
         st.session_state['_loaded_note_sample'] = chosen_sample
     note_mode = st.radio(
         '解析方式',
@@ -130,14 +132,65 @@ with note_tab:
         format_func=lambda x: '本地规则快速拆解（0 API，即时出结果）' if x == 'rule' else 'AI 深度解析（原文连续子串 + 数字白名单强校验）',
     )
     user_arrival = st.text_input(
-        '你的计划到达时间 / 出行场景（可选，例如：17:30 到店 / 1 月冬季出发 / 白天逛市集）',
+        '你的计划到达时间 / 出行场景（可选，例如：17:30 到店 / 12 月冬季去川西 / 白天逛市集）',
         key='note-arrival-text',
     )
+    uploaded_imgs = st.file_uploader(
+        f'📷 上传小红书 / 攻略截图自动识字（可选，支持 PNG / JPG / WEBP，最多 {MAX_IMAGES} 张，单张 ≤ 5MB）',
+        type=['png', 'jpg', 'jpeg', 'webp'],
+        accept_multiple_files=True,
+        key='note-img-uploader',
+    )
+    if uploaded_imgs:
+        if len(uploaded_imgs) > MAX_IMAGES:
+            st.warning(f'单次最多识别 {MAX_IMAGES} 张截图，已仅展示前 {MAX_IMAGES} 张。')
+            uploaded_imgs = uploaded_imgs[:MAX_IMAGES]
+        thumb_cols = st.columns(len(uploaded_imgs))
+        for col, f in zip(thumb_cols, uploaded_imgs):
+            with col:
+                st.image(f, caption=f.name, width=220)
+        if st.button('🔍 识别截图文字并直接防白跑解析', type='primary', key='note-ocr-btn'):
+            use_vision = bool(vision_config())
+            if use_vision and PUBLIC_DEMO and not consume_public_quota(st.session_state, 1):
+                use_vision = False
+                st.info('公开体验视觉 AI 额度已用完，本次自动使用免费本地中文 OCR 识字。')
+            with st.spinner('正在识别截图中的文字并拆解防白跑要素'):
+                try:
+                    ocr_out = extract_text_from_images(
+                        [(f.name, f.getvalue()) for f in uploaded_imgs],
+                        prefer_vision=use_vision,
+                    )
+                except ValueError as exc:
+                    ocr_out = {'ok': False, 'error': str(exc), 'text': '', 'engines': [], 'warnings': []}
+            if not ocr_out['ok']:
+                st.error(ocr_out.get('error') or '未能从截图中识别出文字，请换清晰截图或直接复制正文粘贴。')
+            else:
+                extracted = ocr_out['text'][:6000]
+                st.session_state['note-input-text'] = extracted
+                st.session_state['note_ocr_meta'] = {
+                    'image_count': ocr_out['image_count'],
+                    'engines': ocr_out['engines'],
+                    'warnings': ocr_out.get('warnings', []),
+                }
+                if note_mode == 'api' and PUBLIC_DEMO and not consume_public_quota(st.session_state, 1):
+                    st.session_state['note_result'] = analyze_note_rules(extracted, user_arrival)
+                    st.session_state['note_result']['fallback_reason'] = '本次公开体验 AI 额度已用完，已自动使用本地规则拆解识别出的截图文字。'
+                elif note_mode == 'api':
+                    st.session_state['note_result'] = analyze_note_llm(extracted, user_arrival)
+                else:
+                    st.session_state['note_result'] = analyze_note_rules(extracted, user_arrival)
+                st.rerun()
+    if st.session_state.get('note_ocr_meta'):
+        meta = st.session_state['note_ocr_meta']
+        eng = ' / '.join(meta.get('engines') or ['ocr'])
+        st.caption(f"📷 已从 {meta.get('image_count', 1)} 张截图识别文字（引擎：{eng}，未保存图片）。OCR 可能存在个别错漏，可在下方微调后重新解析。")
+        for w in meta.get('warnings', []):
+            st.warning(w)
     note_text = st.text_area(
-        '粘贴任意旅行笔记、探店评论或攻略文字（最多 6000 字）',
+        '请复制笔记正文/评论文字粘贴到此处（暂不支持直接解析链接）',
         height=160,
         key='note-input-text',
-        placeholder='例如：17:00 开门，17:20 到就已经排队 1 小时且招牌菜售罄；或者某景点提前 7 天预约、冬季易封路等……',
+        placeholder='可直接复制小红书正文或评论粘贴到此处，也可在上方上传攻略截图自动识别文字填入……',
     )
     if st.button('开始防白跑解析', type='primary', key='note-analyze-btn'):
         if not (note_text or '').strip() or len(note_text) > 6000:
