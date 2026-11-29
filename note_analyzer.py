@@ -113,7 +113,7 @@ def _arrival_advisory(note_text: str, user_arrival: str, timing_items: list) -> 
             notes.append('笔记提示该地偏夜间体验或白天商贩较少，白天到访可能体验打折。')
     if any(k in ua for k in ('上午', '中午', '10:', '11:', '12:', '下午')) and any(k in note_text for k in ('大清早', '第一炉', '第一批')):
         notes.append('笔记强调需大清早赶第一炉/第一批，若在上午较晚时段到达，可能错过最佳出炉口感或需二次确认出炉批次。')
-    if any(k in ua for k in ('晚', '21:', '22:', '23:')) and any(k in note_text for k in ('晚到', '售罄', '卖完', '只剩')):
+    if not notes and any(k in ua for k in ('晚到', '晚上', '21:', '22:', '23:')) and any(k in note_text for k in ('晚到', '售罄', '卖完', '只剩')):
         notes.append('笔记提及晚到可能售罄或仅剩部分菜品，建议出发前确认余量与打烊时间。')
     if any(k in ua for k in ('冬', '1月', '12月', '11月', '雪')) and any(k in note_text for k in ('封路', '暗冰', '暴雪')):
         notes.append('笔记提及冬季存在封路/暗冰等天气变量，务必出发前实时查路况并保留 Plan B。')
@@ -169,13 +169,13 @@ def analyze_note_rules(note_text: str, user_arrival: str = '') -> dict:
     timing_items, constraint_items, price_items, plan_b_items = [], [], [], []
     for clause in clauses:
         if TIMING_RE.search(clause):
-            timing_items.append({'label': '时段与营业线索', 'quote': clause})
+            timing_items.append({'label': clause, 'quote': clause})
         if CONSTRAINT_RE.search(clause):
-            constraint_items.append({'label': '避坑与硬约束', 'quote': clause})
+            constraint_items.append({'label': clause, 'quote': clause})
         if PRICE_RE.search(clause):
-            price_items.append({'label': '价格与份量线索', 'quote': clause})
+            price_items.append({'label': clause, 'quote': clause})
         if PLAN_B_RE.search(clause):
-            plan_b_items.append({'label': '备选与 Plan B', 'quote': clause})
+            plan_b_items.append({'label': clause, 'quote': clause})
 
     arrival_notes = _arrival_advisory(text, user_arrival, timing_items)
     price_notes = _build_price_notes(text, price_items)

@@ -112,9 +112,15 @@ with note_tab:
     st.caption('不限城市，支持小红书笔记、评论区或行程攻略片段；仅在本次会话内存中分析，绝不写入系统知识库。')
     sample_names = ['自定义粘贴'] + list(SAMPLE_NOTES.keys())
     chosen_sample = st.selectbox('快速加载真实示例（或选“自定义粘贴”）', sample_names, key='note-sample-select')
-    if chosen_sample != '自定义粘贴' and st.session_state.get('_loaded_note_sample') != chosen_sample:
-        st.session_state['note-input-text'] = SAMPLE_NOTES[chosen_sample]['note']
-        st.session_state['note-arrival-text'] = SAMPLE_NOTES[chosen_sample]['arrival']
+    prev_sample = st.session_state.get('_loaded_note_sample', '自定义粘贴')
+    if chosen_sample != prev_sample:
+        if chosen_sample == '自定义粘贴':
+            st.session_state['note-input-text'] = ''
+            st.session_state['note-arrival-text'] = ''
+        else:
+            st.session_state['note-input-text'] = SAMPLE_NOTES[chosen_sample]['note']
+            st.session_state['note-arrival-text'] = SAMPLE_NOTES[chosen_sample]['arrival']
+        st.session_state.pop('note_result', None)
         st.session_state['_loaded_note_sample'] = chosen_sample
     note_mode = st.radio(
         '解析方式',
