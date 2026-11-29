@@ -11,6 +11,10 @@ if 'semantic' not in inspect.signature(_core.run).parameters:
     importlib.reload(_core)
 from core import connect, baseline, ingest, run, knowledge, start_task, submit_task
 from image_ocr import MAX_IMAGES, extract_text_from_images, vision_config
+import note_analyzer as _note_analyzer
+if not hasattr(_note_analyzer, 'compare_two_notes') or not hasattr(_note_analyzer, 'format_checklist_markdown'):
+    importlib.invalidate_caches()
+    importlib.reload(_note_analyzer)
 from note_analyzer import (
     SAMPLE_NOTES,
     SAMPLE_COMPARE_PAIRS,
